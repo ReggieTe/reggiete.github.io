@@ -56,7 +56,8 @@
   "sameAs": [
     "https://github.com/ReggieTe",
     "https://www.linkedin.com/in/registembachako",
-    "https://easyapply.co.za"
+    "https://easyapply.co.za",
+    "https://github.com/Silokit"
   ]
 }
 </script>
@@ -135,8 +136,9 @@
         </figure>
         <div class="pcap">
           <b>Currently</b>
-          Available for Adobe Commerce and DXP contracts. Sole architect of the
-          <a href="https://easyapply.co.za" target="_blank" rel="noopener">EasyApply</a> platform.
+          Available for Adobe Commerce and DXP contracts. Sole architect of
+          <a href="https://easyapply.co.za" target="_blank" rel="noopener">EasyApply</a>; building
+          <a href="https://silokit.github.io/" target="_blank" rel="noopener">SiloKit</a> and Rankini.
         </div>
       </aside>
     </div>
@@ -336,6 +338,67 @@
                 VPS. Cache warmup and all-or-nothing migrations abort a bad deploy, then php-fpm reloads
                 and a smoke check fails the run on any 5xx. A CI gate blocks any table the admin can't
                 reach.</li>
+            </ul>
+          </article>
+          <article class="proj">
+            <div class="proj-h">
+              <h3>SiloKit</h3><span class="status pre">In development</span>
+              <span class="pwhen">2026 – present</span>
+            </div>
+            <p class="psub"><b>Vibe it. Silo keeps it safe.</b> An open engineering foundation for building
+              real business applications with AI, including ones that handle money. The AI builds the
+              features; the SDK provides what it must never improvise. ·
+              <a href="https://silokit.github.io/" target="_blank" rel="noopener">silokit.github.io</a> ·
+              <a href="https://github.com/Silokit" target="_blank" rel="noopener">GitHub org</a> ·
+              <a href="https://github.com/Silokit/contracts" target="_blank" rel="noopener">Contracts</a> ·
+              <a href="https://github.com/Silokit/docs" target="_blank" rel="noopener">Architecture &amp; decisions</a></p>
+            <p class="sysstack" style="font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:6px">PHP SDK · Symfony bundle · PostgreSQL 16 · OpenAPI · JSON Schema · state machines · conformance tests · 32 repositories</p>
+            <ul>
+              <li><b>Identity and isolation.</b> PERSON, PERSONA and SILO: identity, roles and isolated
+                business environments, with deny-by-default Policy and a hash-chained audit trail with
+                signed checkpoints.</li>
+              <li><b>Money done properly.</b> A double-entry ledger, wallets and escrow with evidence and
+                disputes, plus orders, reconciliation, fees, chargebacks and withdrawals. Idempotency and
+                an outbox sit underneath.</li>
+              <li><b>Always-on security.</b> "Sniffer Dog" adds freezes, emergency controls, runtime
+                detection, and install and supply-chain scanning.</li>
+              <li><b>Proven in gates.</b> Architecture spec v12.1.1 is ratified and the contracts are at
+                0.2.0 draft. Gates 1 and 2 pass on PostgreSQL: a complete simulated sale, partial
+                settlement and recovery, fees and chargebacks. The domains module (Gate 3) is next, with 19
+                more modules scaffolded.</li>
+              <li><b>The Day Test.</b> The target is to arrive with an idea at 08:00 and leave with an
+                operational platform by evening. Any step that needs manual SSH, DNS, SSL or Nginx work
+                counts as a failure. Real money stays blocked until independent, legal and recovery reviews
+                are complete.</li>
+            </ul>
+          </article>
+          <article class="proj">
+            <div class="proj-h">
+              <h3>Rankini</h3><span class="status pre">In development</span>
+              <span class="pwhen">2026 – present</span>
+            </div>
+            <p class="psub"><b>Rankini doesn't make the rank formal. It makes the informal verifiable.</b>
+              A transport-linked marketplace for taxi and bus ranks in Southern Africa (South Africa and
+              Zimbabwe), and SiloKit's second reference app. Private repository.</p>
+            <p class="sysstack" style="font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:6px">Symfony 7.4 LTS · Twig · AssetMapper · SiloKit bundle · PostgreSQL · Redis · Paystack (ZA) · EcoCash (ZW)</p>
+            <div class="tagrow" style="margin-top:12px">
+              <span class="tag">RankEats · food at the rank</span><span class="tag">RankTravel · bus tickets + a free meal</span>
+              <span class="tag">RankPost · parcels across ranks and borders</span>
+            </div>
+            <ul>
+              <li><b>Trust you can check.</b> Marshals inspect vendors, runners and bus teams in person
+                (GPS, photo, selfie). Every handover is a handshake of photo, GPS and, where needed, a
+                one-time code. Marshals themselves are verifiable by badge, QR and a <code>CHECK</code>
+                command.</li>
+              <li><b>Never holds customer funds.</b> Licensed providers split every payment. Money is
+                released only when its rule is met, and commission on direct-to-vendor payments becomes a
+                receivable.</li>
+              <li><b>Configured per rank.</b> Each rank sets its services, the payment methods it actually
+                supports and its spend limits (64 settings, with rank over country over global), in one
+                SiloKit Silo per country.</li>
+              <li><b>Where it stands.</b> The UI (landing site and web app for eleven roles) is built. On the
+                spec backend, the SiloKit integration, phone-and-OTP sign-in and shared orders already run
+                on PostgreSQL, and payments and RankEats are in progress. Nothing is live yet.</li>
             </ul>
           </article>
           <article class="proj">
