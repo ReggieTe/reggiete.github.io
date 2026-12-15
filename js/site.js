@@ -165,3 +165,19 @@ if(reduce || !('IntersectionObserver' in window)){
 
 /* --- print --- */
 document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+/* --- theme: system by default, the visitor's choice once made --- */
+(function(){
+  const btn=document.getElementById('themeBtn'); if(!btn) return;
+  const root=document.documentElement, mq=window.matchMedia('(prefers-color-scheme: dark)');
+  const current=()=>root.dataset.theme || (mq.matches?'dark':'light');
+  const label=()=>btn.setAttribute('aria-label', current()==='dark'?'Switch to light theme':'Switch to dark theme');
+  btn.addEventListener('click',()=>{
+    const next=current()==='dark'?'light':'dark';
+    root.dataset.theme=next;
+    try{localStorage.setItem('theme',next);}catch(e){}
+    label();
+  });
+  mq.addEventListener && mq.addEventListener('change',label);
+  label();
+})();
