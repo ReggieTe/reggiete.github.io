@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Rankini · Everything at the rank</title>
+<meta name="description" content="Food, parcels, shopping and travel at your taxi rank, with money held safe until you get what you paid for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>(function(){try{var t=localStorage.getItem("rk-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<meta name="robots" content="noindex">
+<style id="demo-label">
+.demo-strip{all:initial;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;
+  padding:7px 14px;background:#111;color:#f5f5f5;font:500 12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  text-align:center;position:relative;z-index:2147483646}
+.demo-strip b{all:unset;font-weight:700;letter-spacing:.08em;background:#f5f5f5;color:#111;padding:1px 7px;border-radius:4px;font-size:11px}
+.demo-strip span{all:unset;color:#c9c9c9}
+.demo-strip nav{all:unset;display:inline-flex;flex-wrap:wrap;gap:4px 12px}
+.demo-strip a{all:unset;cursor:pointer;color:#fff;text-decoration:underline;text-underline-offset:2px}
+.demo-strip a[aria-current]{text-decoration:none;font-weight:700}
+.demo-strip a:focus-visible,.demo-chip:focus-visible{outline:2px solid #5eead4;outline-offset:2px}
+.demo-chip{all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;cursor:pointer;
+  font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1em;color:#fff;
+  background:rgba(17,17,17,.82);padding:6px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+@media print{.demo-strip{display:flex!important}.demo-chip{display:none}}
+</style>
+</head>
+<body>
+<div class="demo-strip" role="note" aria-label="Demo notice"><b>DEMO</b><span>Rankini design prototype with sample data. Not a live service: nothing you enter is sent anywhere.</span><nav aria-label="Demo pages"><a href="./" aria-current=page>Website</a> <a href="app/">Web app</a> <a href="https://reggiete.github.io/demos/">All demos</a> <a href="https://reggiete.github.io/">Regis Tembachako</a></nav></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#main" aria-label="Rankini home">
+      <svg width="38" height="24" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 22 A11 11 0 0 1 31 22"/><path d="M2 22 H38"/></svg>
+      <span>RANK<em>INI</em></span>
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#earn">Earn with us</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" class="themeb" id="themeb" aria-label="Switch to dark mode"><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <a class="btn btn--line top__sign" href="app/">Sign in</a>
+    <a class="btn btn--accent top__open" href="app/">Open the web app</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="page" data-page="home">
+
+  <!-- HERO: the four moods are the page -->
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <p class="hero__where">
+      <span>You're at</span>
+      <label class="rank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <select id="rank" aria-label="Your rank">
+          <option value="park">Park Station</option>
+          <option value="mbare">Mbare</option>
+          <option value="bree">Bree</option>
+          <option value="renkini">Bulawayo Renkini</option>
+        </select>
+      </label>
+    </p>
+    <h1 id="hero-h">What are you in the mood for today?</h1>
+
+    <div class="moods" id="moods">
+      <button type="button" class="mood m-eats" data-svc="eats" aria-expanded="false" aria-controls="peek">
+        <svg class="ill" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 40h52l-5 18a6 6 0 0 1-6 4H25a6 6 0 0 1-6-4z"/><path d="M20 40c0-9 9-16 20-16s20 7 20 16"/><path d="M30 24l-3-9M40 22V12M50 24l3-9"/></svg>
+        <span class="q">Hungry?</span>
+        <span class="d">Kota, chips, something cold, from vendors right here.</span>
+        <span class="tag">Eats</span>
+      </button>
+      <button type="button" class="mood m-travel" data-svc="travel" aria-expanded="false" aria-controls="peek">
+        <svg class="ill" viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="12" width="48" height="44" rx="8"/><path d="M16 36h48M24 20h32"/><circle cx="27" cy="46" r="3"/><circle cx="53" cy="46" r="3"/><path d="M24 56v6M56 56v6"/></svg>
+        <span class="q">Going somewhere?</span>
+        <span class="d">Buses and taxis leaving from this rank.</span>
+        <span class="tag">Travel</span>
+      </button>
+      <button type="button" class="mood m-post" data-svc="post" aria-expanded="false" aria-controls="peek">
+        <svg class="ill" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 26l28-12 28 12v28L40 66 12 54z"/><path d="M12 26l28 12 28-12M40 38v28M26 20l28 12"/></svg>
+        <span class="q">Sending something?</span>
+        <span class="d">Parcels to another rank, or across the border.</span>
+        <span class="tag">Post</span>
+      </button>
+      <button type="button" class="mood m-shop" data-svc="shop" aria-expanded="false" aria-controls="peek">
+        <svg class="ill" viewBox="0 0 80 80" aria-hidden="true"><path d="M18 26h44l-4 36H22z"/><path d="M30 26v-6a10 10 0 0 1 20 0v6"/><path d="M30 34v2M50 34v2"/></svg>
+        <span class="q">Need a few things?</span>
+        <span class="d">Nearby shops; a runner collects for you.</span>
+        <span class="tag">Shopping</span>
+      </button>
+    </div>
+
+    <!-- one panel, filled by script.js for the card that was tapped -->
+    <div class="peek" id="peek" role="region" aria-live="polite" hidden></div>
+    <p class="hero__note" id="rank-note"></p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="band band--soft" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">Simple, and safe at every step</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><b>Pick what you need</b><span>On the web, the app or WhatsApp. No account needed to look around.</span></li>
+        <li><span class="n">2</span><b>Your money waits</b><span>We hold it until you have what you paid for. Duty is always shown first.</span></li>
+        <li><span class="n">3</span><b>Hand-over with a code</b><span>Every hand-over has a photo and a code. Nothing goes missing quietly.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CHECK A MARSHAL -->
+  <section class="band" id="check" aria-labelledby="check-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="check-h">Orange vest. Real badge. Free help.</h2>
+        <p class="lede">Marshals inspect every kitchen and shop, sort out problems, and walk people to their taxi at night. Not sure someone is a Marshal? Check before you follow.</p>
+      </div>
+      <form class="check card" id="check-form" novalidate>
+        <label for="chk">Marshal's phone number</label>
+        <div class="row">
+          <input id="chk" inputmode="tel" autocomplete="off" placeholder="071 000 0001">
+          <button class="btn btn--dark" type="submit">Check</button>
+        </div>
+        <p class="hint">Same as sending CHECK on WhatsApp. Sample: 071 000 0001</p>
+        <div class="result" id="chk-out" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- EARN -->
+  <section class="band band--dark" id="earn" aria-labelledby="earn-h">
+    <div class="wrap">
+      <h2 id="earn-h">Earn at the rank</h2>
+      <p class="lede">Pick what you'd do. A Senior Marshal visits you before you go live.</p>
+      <div class="chips" role="group" aria-label="Ways to earn">
+        <button type="button" class="chip" aria-pressed="true">Sell food</button>
+        <button type="button" class="chip" aria-pressed="false">Run deliveries</button>
+        <button type="button" class="chip" aria-pressed="false">Sell from your shop</button>
+        <button type="button" class="chip" aria-pressed="false">Carry parcels on your bus</button>
+        <button type="button" class="chip" aria-pressed="false">List your taxis</button>
+        <button type="button" class="chip" aria-pressed="false">Clear parcels at a border</button>
+      </div>
+      <p class="earn__line" id="earn-line"></p>
+      <div class="acts"><a class="btn btn--accent" href="#app">Start earning →</a><a class="btn btn--ghost" id="earn-more" href="#for-vendors">How it works for vendors</a></div>
+    </div>
+  </section>
+
+  <!-- APP / WHATSAPP -->
+  <section class="band" id="app" aria-labelledby="app-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="app-h">Use it your way</h2>
+        <p class="lede">Open the web app and sign in with just your phone number, or say hi on WhatsApp. Your account is the same everywhere.</p>
+      </div>
+      <div class="ways">
+        <a class="way" href="app/"><b>Web app</b><span>Sign in with a code sent on WhatsApp. No password.</span></a>
+        <a class="way" href="#app"><b>WhatsApp</b><span>Say hi to [RANKINI NUMBER], pick your language and rank.</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- HOW IT WORKS -->
+<div class="page" data-page="how" hidden>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h1 class="ph">Rankini in four steps</h1>
+      <div class="seg" role="group" aria-label="Show steps for">
+        <button type="button" class="segb" data-how="use" aria-pressed="true">I want to use Rankini</button>
+        <button type="button" class="segb" data-how="earn" aria-pressed="false">I want to earn</button>
+      </div>
+      <ol class="steps steps4" data-how-list="use">
+        <li><span class="n">1</span><b>Pick your rank and what you need</b><span>Food, a parcel, a few things from the shops, or a taxi or bus. Look around without an account.</span></li>
+        <li><span class="n">2</span><b>See the full price first</b><span>Every fee, and duty if a parcel crosses a border, before you say yes.</span></li>
+        <li><span class="n">3</span><b>Sign in with your phone</b><span>A 4-digit code on WhatsApp. No password. Your money is held safely until you have what you paid for.</span></li>
+        <li><span class="n">4</span><b>Hand-over with a code</b><span>Show your code only when it's in your hands. Something wrong? A Marshal helps, for free.</span></li>
+      </ol>
+      <ol class="steps steps4" data-how-list="earn" hidden>
+        <li><span class="n">1</span><b>Pick how you'll earn</b><span>Sell food, run deliveries, sell from your shop, carry parcels, list your taxis or clear parcels at a border.</span></li>
+        <li><span class="n">2</span><b>Tell us about you</b><span>Your details, your stall, shop, vehicle or route, with photos.</span></li>
+        <li><span class="n">3</span><b>A Marshal visits</b><span>A Senior Marshal checks you in person. Pay the joining fee now, in cash to the Marshal, or from your first payout.</span></li>
+        <li><span class="n">4</span><b>Go live and get paid</b><span>Work shows up on your Home. Add your bank details and payouts follow each finished job.</span></li>
+      </ol>
+      <div class="acts"><a class="btn btn--accent" href="#app">Open the web app →</a><a class="btn btn--line" href="#faq">Questions? Read the FAQ</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ROLE PAGES (filled by script.js) -->
+<div class="page" data-page="role" hidden><section class="band"><div class="wrap" id="role-view"></div></section></div>
+
+<!-- ABOUT -->
+<div class="page" data-page="about" hidden>
+  <section class="band">
+    <div class="wrap narrow">
+      <p class="eyebrow">About Rankini</p>
+      <h1 class="ph">We don't make the rank formal. We make the informal verifiable.</h1>
+      <h2 class="h3">Why we're building it</h2>
+      <p>Millions of people pass through taxi ranks every day. They eat there, shop there, send parcels and catch their ride, mostly in cash and on trust in people they know. When something goes wrong, there's no proof and nobody to help. Rankini keeps the rank exactly as it is and adds proof at every step: who had the goods, where, when, and what was paid.</p>
+      <h2 class="h3">What we believe</h2>
+      <ul class="ticks">
+        <li><b>Money waits until you have what you paid for.</b> Held safely, released only when the hand-over is proven.</li>
+        <li><b>Prices are shown in full, first.</b> Including duty on parcels that cross a border. Never hidden, never added later.</li>
+        <li><b>Real people on the ground.</b> Marshals inspect every kitchen and shop in person and help for free. A Marshal never asks for a tip.</li>
+        <li><b>Your rank, your way to pay.</b> Only payment methods your rank really uses, including cash where it makes sense.</li>
+        <li><b>Private by default.</b> Runners never see what's inside a parcel or what it's worth. Vendors never see your full number.</li>
+        <li><b>People approve, machines assist.</b> Any app or AI agent can help you, but nothing is ever paid without your own YES.</li>
+      </ul>
+      <h2 class="h3">Where we are</h2>
+      <ol class="road">
+        <li><b>Now</b><span>Pilot at Park Station (Johannesburg) and Mbare (Harare): food, Marshals, wallet.</span></li>
+        <li><b>Next</b><span>Bree and Baragwanath: parcels in South Africa, then across the border.</span></li>
+        <li><b>Then</b><span>Soweto, Tembisa, Pretoria, Copacabana, Bulawayo Renkini: shopping with runners.</span></li>
+        <li><b>Later</b><span>Up to 50 ranks, with bus and taxi information first and tickets only once approved.</span></li>
+      </ol>
+      <p class="hint">Timing depends on approvals and may change. Rankini only goes live at a rank once every legal and compliance requirement is met.</p>
+      <div class="acts"><a class="btn btn--accent" href="#support">Talk to us</a><a class="btn btn--line" href="#earn">Earn with Rankini</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- FAQ -->
+<div class="page" data-page="faq" hidden>
+  <section class="band">
+    <div class="wrap narrow">
+      <p class="eyebrow">Help</p>
+      <h1 class="ph">Questions people ask</h1>
+      <div class="faq">
+        <details><summary>Is Rankini live?</summary><p>We're starting with a pilot at Park Station and Mbare. Other ranks follow once each is ready and approved.</p></details>
+        <details><summary>Do I need an account?</summary><p>Not to look around. To order, send a parcel, save a trip or start earning, you sign in with your phone number and a 4-digit code on WhatsApp. No password, no email needed.</p></details>
+        <details><summary>How do I pay?</summary><p>With your Rankini wallet, or with what your rank supports: cash at the stall, Mukuru, EcoCash, card or SnapScan, depending on the rank. You only see what works where you are. Parcels across a border are wallet only.</p></details>
+        <details><summary>What if my food never comes, or it's wrong?</summary><p>Your money stays held until you have your order. If the vendor cancels or doesn't accept, you get it all back. Open a problem in the app, or ask a Marshal: they look at the photos and codes and decide fairly.</p></details>
+        <details><summary>How does duty work on parcels?</summary><p>We work out duty from what's inside and what it's worth, and show it before you pay. It's held separately and paid to customs with a receipt you can check. Customs can change it at the border; you'd see the difference and pay or get a refund before delivery. What a parcel is worth is never added to your price.</p></details>
+        <details><summary>Is help from a Marshal really free?</summary><p>Yes, always. Marshals are paid by Rankini. A Marshal never asks for a tip. If anyone does, report them. Not sure someone is a Marshal? <a href="#check">Check their number</a> first.</p></details>
+        <details><summary>Can I use Rankini on WhatsApp?</summary><p>Yes. Say hi on WhatsApp, pick your language and rank, and type MENU, PARCEL, SHOP or TRAVEL. It's the same account as the web app.</p></details>
+        <details><summary>Can I book bus or taxi tickets?</summary><p>Not yet. You can see buses and taxis leaving from your rank, how full taxis are and live updates. Tickets come later, only once they're approved.</p></details>
+        <details><summary>What do I need to start earning?</summary><p>Your ID, a photo, details of your stall, shop, vehicle or route, a joining fee, and a visit from a Senior Marshal. <a href="#earn">See the ways to earn</a>.</p></details>
+        <details><summary>What do you do with my information?</summary><p>Only what we need, shared only with who needs it. You can ask for a copy of your data at any time. <a href="#privacy">Read the privacy policy</a>.</p></details>
+      </div>
+      <div class="acts"><a class="btn btn--line" href="#support">Still stuck? Contact us</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- SUPPORT -->
+<div class="page" data-page="support" hidden>
+  <section class="band">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h1 class="ph">We're here to help</h1>
+        <p class="lede">No account needed. The fastest help is at the rank.</p>
+        <div class="ways" style="margin-top:22px">
+          <div class="way"><b>At the rank</b><span>Walk to the Rankini Help Point at the entrance, or find a Marshal in an orange vest. Free help.</span></div>
+          <div class="way"><b>On WhatsApp</b><span>Type 0 to reach a Marshal. Type SAFE and they get your location. [RANKINI NUMBER]</span></div>
+          <div class="way"><b>A problem with an order</b><span>Open the order in the app and choose "Something wrong?". Your money stays held while we look.</span></div>
+        </div>
+      </div>
+      <form class="card form" id="support-form" novalidate>
+        <h2 class="h3" style="margin-top:0">Write to us</h2>
+        <label for="s-name">Your name</label><input id="s-name" autocomplete="name" required>
+        <label for="s-ph">Phone number (optional)</label><input id="s-ph" inputmode="tel" autocomplete="tel">
+        <label for="s-topic">What's it about?</label>
+        <select id="s-topic"><option>An order or parcel</option><option>Payments or my wallet</option><option>Becoming a vendor, runner or shop</option><option>A Marshal</option><option>Bus or taxi information</option><option>Something else</option></select>
+        <label for="s-msg">Message</label><textarea id="s-msg" rows="5" required></textarea>
+        <p class="hint">Never send passwords, codes or card numbers. We'll never ask for them.</p>
+        <button class="btn btn--accent" type="submit">Send</button>
+        <div class="result" id="s-out" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- INVITE -->
+<div class="page" data-page="invite" hidden>
+  <section class="band">
+    <div class="wrap narrow">
+      <p class="eyebrow">Invite friends</p>
+      <h1 class="ph">Bring your people with you</h1>
+      <ol class="steps steps4" style="margin-top:20px">
+        <li><span class="n">1</span><b>Get your link</b><span>Sign in and find your code in Profile, e.g. rankini.co.za/r/CHIPO-4821.</span></li>
+        <li><span class="n">2</span><b>Share it</b><span>In chats, in person, anywhere.</span></li>
+        <li><span class="n">3</span><b>They sign up with it</b><span>The code only counts when they create their account.</span></li>
+        <li><span class="n">4</span><b>Points after their first order</b><span>Once it's delivered and 24 hours pass with no problem.</span></li>
+      </ol>
+      <h2 class="h3">The rules, in full</h2>
+      <ul class="ticks">
+        <li>You get <b>20 points</b>, your friend gets <b>10</b>. In South Africa 1 point = R1; in Zimbabwe 10 points = $1.</li>
+        <li>Points are for items only, up to half of the items total, and only when paying by wallet. Never for duty, customs or fees, and never with cash.</li>
+        <li>Points expire after 90 days; we remind you 7 days before. They can't be withdrawn or moved.</li>
+        <li>Up to 500 points a month, 10 invites a day and 50 a month.</li>
+        <li>Fake accounts or orders: points are reversed and both accounts paused while a Marshal checks.</li>
+      </ul>
+      <p class="hint">Points and rules can be set differently per rank. Any change is published here first.</p>
+      <div class="acts"><a class="btn btn--accent" href="#app">Sign in to get your link</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- DEVELOPERS -->
+<div class="page" data-page="developers" hidden>
+  <section class="band">
+    <div class="wrap narrow">
+      <p class="eyebrow">Developers</p>
+      <h1 class="ph">Build on Rankini</h1>
+      <p class="lede">Every Rankini channel (WhatsApp, the web app, USSD and third-party apps) uses the same API. Anyone can find it; nobody can spend without the user's own YES.</p>
+      <h2 class="h3">Open without a key</h2>
+      <ul class="ticks"><li>Ranks, menus, shop catalogues and payment methods per rank</li><li>Duty calculator and duty receipt check</li><li>Discovery files: <code>/.well-known/ai-plugin.json</code>, <code>openapi.json</code>, <code>/.well-known/agent.json</code>, <code>llms.txt</code></li></ul>
+      <h2 class="h3">Needs an agent key and the user's OK</h2>
+      <ul class="ticks"><li>Drafts, carts and orders, inside a session the user unlocks with a one-time code</li><li>Payment is always confirmed by the user in the Rankini bot or app. Your app can't type YES.</li><li>Duty must be calculated and shown before any cross-border cart.</li></ul>
+      <h2 class="h3">Where things are</h2>
+      <div class="ways"><div class="way"><b>API</b><span>api.rankini.co.za · versioned REST</span></div><div class="way"><b>MCP</b><span>mcp.rankini.co.za · same rules as the API</span></div><div class="way"><b>Docs</b><span>developers.rankini.co.za · quick starts and the OpenAPI contract</span></div></div>
+      <p class="hint">There is one official API domain. If you see another claiming to be Rankini, <a href="#support">tell us</a>.</p>
+    </div>
+  </section>
+</div>
+
+<!-- LEGAL -->
+<div class="page" data-page="legal" hidden>
+  <section class="band">
+    <div class="wrap narrow" id="legal-view"></div>
+  </section>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand"><b>RANK<em>INI</em></b><span>Everything at the rank, made verifiable.</span><span class="pilot">Pilot at Park Station and Mbare</span></div>
+      <nav aria-label="Product"><h2>Product</h2><a href="#app">Open the web app</a><a href="#how">How it works</a><a href="#earn">Earn with Rankini</a><a href="#invite">Invite friends</a><a href="#check">Check a Marshal</a></nav>
+      <nav aria-label="Company"><h2>Company</h2><a href="#about">About us</a><a href="#developers">Developers</a><a href="#support">Contact us</a></nav>
+      <nav aria-label="Help"><h2>Help</h2><a href="#support">Support</a><a href="#faq">FAQ</a><a href="#check">Is that Marshal real?</a></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><a href="#terms">Terms and conditions</a><a href="#privacy">Privacy policy</a><a href="#cookies">Cookie policy</a><a href="#disclaimer">Disclaimer</a></nav>
+    </div>
+    <p class="foot__base">© 2026 Rankini. Help is always free; a Marshal never asks for a tip. Rankini goes live at a rank only once every approval is in place.</p>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" role="region" aria-label="Cookie notice" hidden>
+  <p>We only use cookies to keep you signed in, keep things secure and remember your choices. No advertising or tracking cookies. <a href="#cookies">Cookie policy</a></p>
+  <button type="button" class="btn btn--accent" id="cookie-ok">OK</button>
+</div>
+
+<script src="script.js"></script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('themeb'),mq=matchMedia('(prefers-color-scheme: dark)');
+function dark(){return r.dataset.theme?r.dataset.theme==='dark':mq.matches}
+function sync(){var d=dark();b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Light mode':'Dark mode';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#141312':'#FFFFFF'}
+b.addEventListener('click',function(){var t=dark()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('rk-theme',t)}catch(e){}sync()});
+mq.addEventListener&&mq.addEventListener('change',sync);sync()})();</script>
+<a class="demo-chip" href="https://reggiete.github.io/demos/" title="This is a demo: design prototype with sample data">DEMO</a>
+<script id="demo-offset">/* Keep a prototype's fixed top bar below the demo strip while the strip is in view. */
+(function(){var s=document.querySelector(".demo-strip");if(!s)return;function fix(){var b=Math.max(0,s.getBoundingClientRect().bottom);document.querySelectorAll(".proto").forEach(function(el){if(getComputedStyle(el).position==="fixed")el.style.top=b+"px";else el.style.top="";});}addEventListener("scroll",fix,{passive:true});addEventListener("resize",fix);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();})();</script>
+</body>
+</html>
