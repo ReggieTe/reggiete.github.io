@@ -633,6 +633,23 @@
         <div class="projs">
           <article class="proj">
             <div class="proj-h">
+              <h3>Enterprise integration patterns</h3><span class="status">Active</span>
+              <span class="pwhen">PHP · Symfony · 2026</span>
+            </div>
+            <p class="psub">Reference implementations of the patterns that keep a commerce-to-ERP integration
+              correct when the network, the ERP or people misbehave. ·
+              <a href="https://github.com/ReggieTe/enterprise-integration-patterns" target="_blank" rel="noopener">GitHub</a></p>
+            <ul>
+              <li><b>Seven patterns.</b> Signed webhooks, idempotency, retry with dead-lettering, a
+                transactional outbox, Commerce → ERP order sync, contract tests and reconciliation.</li>
+              <li><b>Money handled safely.</b> Amounts stay in integer cents end to end, and totals are checked
+                before anything reaches the ERP.</li>
+              <li><b>Tested failure scenarios.</b> 18 documented scenarios, such as a lost ERP response,
+                a long outage or a duplicate import, each with a test. 68 tests, with CI on PHP 8.2–8.4.</li>
+            </ul>
+          </article>
+          <article class="proj">
+            <div class="proj-h">
               <h3>Magento Install / Restore / Remove Kit</h3><span class="status">Active</span>
               <span class="pwhen">Shell · 2026</span>
             </div>
