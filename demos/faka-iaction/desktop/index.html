@@ -1,0 +1,1439 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="robots" content="noindex">
+<style id="demo-label">
+.demo-strip{all:initial;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;
+  padding:7px 14px;background:#111;color:#f5f5f5;font:500 12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  text-align:center;position:relative;z-index:2147483646}
+.demo-strip b{all:unset;font-weight:700;letter-spacing:.08em;background:#f5f5f5;color:#111;padding:1px 7px;border-radius:4px;font-size:11px}
+.demo-strip span{all:unset;color:#c9c9c9}
+.demo-strip nav{all:unset;display:inline-flex;flex-wrap:wrap;gap:4px 12px}
+.demo-strip a{all:unset;cursor:pointer;color:#fff;text-decoration:underline;text-underline-offset:2px}
+.demo-strip a[aria-current]{text-decoration:none;font-weight:700}
+.demo-strip a:focus-visible,.demo-chip:focus-visible{outline:2px solid #5eead4;outline-offset:2px}
+.demo-chip{all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;cursor:pointer;
+  font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1em;color:#fff;
+  background:rgba(17,17,17,.82);padding:6px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+@media print{.demo-strip{display:flex!important}.demo-chip{display:none}}
+</style>
+</head><body>
+<div class="demo-strip" role="note" aria-label="Demo notice"><b>DEMO</b><span>FAKA iAction design prototype with sample data. Not a live service: nothing you enter is sent anywhere.</span><nav aria-label="Demo pages"><a href="../">Website</a> <a href="../app/">Mobile app</a> <a href="../desktop/" aria-current=page>Desktop</a> <a href="../onboarding/">Onboarding</a> <a href="https://reggiete.github.io/demos/">All demos</a> <a href="https://reggiete.github.io/">Regis Tembachako</a></nav></div>
+<title>Demo · FAKA iAction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one centred 640px column. Slim prototype strip, sticky app bar, content, sticky bottom tabs.
+   Tokens come from the brief (lib/ui/theme.dart); tints are derived from --primary. */
+:root{
+  --primary:#0B4F8A; --on-primary:#FFFFFF; --surface:#FFFFFF; --text:#14171A; --error:#B3261E;
+  --ground:#EDF0F3; --muted:#5A646E; --line:#E3E8ED; --card:#F3F6F9; --tint:#E6EFF8;
+  --err-bg:#FBEAE8; --ok:#1B6B3A; --ok-bg:#E1F2E6; --warn:#7A5200; --warn-bg:#FFEFCC;
+  --neu:#47515B; --neu-bg:#E9ECEF; --font-body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Bricolage Grotesque','Figtree',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --primary:#9CCBFF; --on-primary:#002A4F; --surface:#121416; --text:#EDEFF1; --error:#FFB4AB;
+  --ground:#0A0B0C; --muted:#A3ACB5; --line:#23282D; --card:#1A1D21; --tint:#192A3A;
+  --err-bg:#3A1D1A; --ok:#8FD6A3; --ok-bg:#183222; --warn:#F0C36A; --warn-bg:#382B0D;
+  --neu:#B2BAC2; --neu-bg:#262B30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --primary:#9CCBFF; --on-primary:#002A4F; --surface:#121416; --text:#EDEFF1; --error:#FFB4AB;
+  --ground:#0A0B0C; --muted:#A3ACB5; --line:#23282D; --card:#1A1D21; --tint:#192A3A;
+  --err-bg:#3A1D1A; --ok:#8FD6A3; --ok-bg:#183222; --warn:#F0C36A; --warn-bg:#382B0D;
+  --neu:#B2BAC2; --neu-bg:#262B30; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--text);font:400 15px/1.45 var(--font-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{max-width:640px;margin:0 auto;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;background:var(--surface)}
+@media (min-width:720px){
+  body{background:var(--ground)}
+  .app{margin-block:16px;border:1px solid var(--line);border-radius:24px;min-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+  .proto{border-radius:24px 24px 0 0}
+  .tabs{border-radius:0 0 24px 24px}
+}
+/* prototype strip (not part of the app) */
+.proto{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding-block:6px;background:var(--card);font-size:12px}
+.proto b{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 11px;min-height:36px;cursor:pointer;font-weight:600;font-size:12px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.proto .mini{border:0;background:var(--surface);border-radius:10px;padding:6px 11px;min-height:36px;cursor:pointer;font-weight:600;font-size:12px}
+.proto .sp{flex:1}
+/* app bar + tabs */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.bar-in{display:flex;align-items:center;gap:4px;min-height:56px}
+.bar-t{font:700 19px/1.2 var(--font-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.iconbtn{width:48px;height:48px;border:0;background:none;display:grid;place-items:center;border-radius:50%;cursor:pointer;margin-left:-12px}
+.modepill{margin-left:auto;min-height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--primary);background:none;color:var(--primary);font-weight:700;font-size:14px;cursor:pointer}
+.qrbtn{margin-left:auto;margin-right:-12px}
+.join{margin-left:auto;border:0;background:none;color:var(--primary);font-weight:700;font-size:15px;min-height:48px;padding:0 4px 0 12px;cursor:pointer}
+main{flex:1;padding-block:16px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tabs{position:sticky;bottom:0;background:var(--surface);box-shadow:0 -1px 0 var(--line);z-index:5}
+.tabs-in{display:flex}
+.tab{flex:1;min-width:0;min-height:60px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-size:11px;font-weight:600;color:var(--muted)}
+.tab svg{box-sizing:content-box;width:22px;height:22px;padding:3px 12px;border-radius:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--primary)}
+.tab[aria-current="page"] svg{background:var(--tint)}
+/* type */
+.h1{font:700 25px/1.15 var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.015em}
+.h2{font:700 17px/1.25 var(--font-display);margin:6px 0 0;text-wrap:balance}
+.h3{font:700 15px/1.3 var(--font-body);margin:4px 0 0}
+.sec{font:700 11.5px/1.2 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:10px 0 -4px}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.small{font-size:13.5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;overflow-wrap:anywhere}
+ul.b{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--primary) 45%,transparent);background:none;color:var(--primary);font-weight:600;font-size:15px;cursor:pointer;text-align:center;max-width:100%}
+.btn.fill{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.text{border-color:transparent;padding-inline:8px}
+.btn.dout{border-color:color-mix(in srgb,var(--error) 50%,transparent);color:var(--error)}
+.btn.dfill{background:var(--error);border-color:var(--error);color:var(--surface)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.block{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2>*{min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* notices */
+.notice{background:var(--tint);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:14px}
+.notice.err{background:var(--err-bg);box-shadow:inset 0 0 0 1.5px var(--error)}
+.notice .nt{font-weight:700}
+.notice ul{margin:0;padding-left:18px}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--tint);border-radius:14px;padding:0 6px 0 14px;font-size:14px;font-weight:600}
+/* fields */
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label,legend{font-weight:600;font-size:14px}
+.opt{font-weight:400;color:var(--muted)}
+.hint,.count{font-size:13px;color:var(--muted)}
+.count{text-align:right}
+.ferr{font-size:13.5px;color:var(--error);font-weight:600}
+input[type=text],input[type=password],input[type=number],input:not([type]),select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+textarea{resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.opt-row{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 14px;border-radius:14px;background:var(--card);cursor:pointer}
+.opt-row:has(input:checked){background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.opt-row.dis{opacity:.55;cursor:not-allowed}
+.opt-row input{width:20px;height:20px;accent-color:var(--primary);flex:none}
+.opt-row .sub{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+/* search */
+.sbar{display:flex;gap:8px}
+.sfield{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:14px;padding-left:14px;color:var(--muted)}
+.sfield:focus-within{box-shadow:0 0 0 2px var(--primary)}
+.sfield input{border:0;background:none;min-height:48px;padding:0 12px;border-radius:0}
+.sfield input:focus-visible{outline:none}
+.fpanel{display:flex;flex-direction:column;gap:12px;background:var(--card);border-radius:14px;padding:12px}
+.fpanel fieldset{border:0;margin:0;padding:0;min-width:0}
+.fpanel legend{font-weight:700;font-size:13px;color:var(--muted);padding:0 0 6px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:14px;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.fbtn{width:48px;height:48px;flex:none;border:0;border-radius:14px;background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.fbtn.on,.fbtn[aria-expanded="true"]{background:var(--tint);color:var(--primary)}
+/* discover hub */
+.hub{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.hubcard{display:flex;align-items:center;gap:16px;text-align:left;width:100%;border:0;border-radius:22px;background:var(--tint);padding:20px 18px;min-height:100px;cursor:pointer}
+.hubic{width:54px;height:54px;border-radius:17px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;flex:none}
+.hubt{display:flex;flex-direction:column;flex:1;min-width:0}
+.hubt b{font:700 19px/1.2 var(--font-display);letter-spacing:-.01em}
+.hubt span{color:var(--muted);font-size:14px}
+.chev{color:var(--muted);flex:none;display:grid}
+/* creator rows */
+.clist{display:flex;flex-direction:column}
+.crow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:66px;cursor:pointer}
+.clist>.crow:last-child,.clist>.crow2:last-child{border-bottom:0}
+.crow2{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.lrow{min-height:56px}
+.crow2 .crow{border:0;flex:1;min-width:0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--primary);display:grid;place-items:center;font:700 15px var(--font-display);flex:none}
+.av.lg{width:64px;height:64px;font-size:22px}
+.cm{display:flex;flex-direction:column;flex:1;min-width:0}
+.cm b{font-weight:700}
+.cm span{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qlite{display:flex;flex-direction:column;gap:6px}
+.qlite .qt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.qlite .qw{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.earn .big{font:700 26px/1.1 var(--font-display);color:var(--primary);font-variant-numeric:tabular-nums}
+.lrow2{display:flex;flex-direction:column;gap:6px}
+.lt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lt .amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.banner{border-radius:14px;background:var(--tint);color:var(--primary);padding:12px 14px;text-align:center;font-weight:600;font-size:14px;line-height:1.35}
+.kept{align-items:center;text-align:center;margin-top:auto}
+.kept p{margin:0}
+.refc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.refcode{font-weight:700;letter-spacing:.06em;background:var(--surface);border-radius:8px;padding:6px 10px}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:12px}
+.grph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grpa{display:flex;gap:6px;align-items:center}
+.qrow .qr1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qrow .qmain{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qrow .qmain b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.qrow .qside{display:flex;align-items:center;gap:2px;flex:none}
+.exp{width:44px;height:44px;border:0;background:none;color:var(--primary);display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.exp svg{transition:transform .15s}
+.exp[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ctls{display:flex;gap:2px;margin-right:-8px}
+.ictl{width:44px;height:44px;border:0;background:none;color:var(--primary);display:grid;place-items:center;cursor:pointer}
+.ictl svg{box-sizing:content-box;padding:8px;border-radius:50%;background:var(--tint)}
+.ictl.on svg,.ictl[aria-expanded="true"] svg{background:var(--primary);color:var(--on-primary)}
+.focusb{border:0;text-align:center;border-radius:16px;padding:16px;background:var(--tint);color:var(--primary);font-size:15px;line-height:1.35;cursor:pointer;width:100%}
+.grp{display:flex;flex-direction:column;gap:2px}
+.grp .h2{margin:0}
+.dayh{margin:6px 0 -4px}
+.ctxt{max-width:30ch;margin:0}
+.nolist.sm{min-height:0;padding:16px 0}
+.phead{display:flex;align-items:center;gap:14px}
+.phead .pinfo{flex:1}
+.cpbtn{flex:none;min-height:40px;padding:0 12px;gap:6px;font-size:14px}
+#cp_home:empty{display:none}
+.pinfo{min-width:0;display:flex;flex-direction:column;gap:2px}
+/* cards */
+.tile{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 16px;background:var(--card);cursor:pointer;min-height:48px;min-width:0}
+.tile.hz{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.tile[disabled]{opacity:.6;cursor:not-allowed}
+.tile .tt{font-weight:700;overflow-wrap:anywhere}
+.tile .ts{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px}
+.card{border-radius:16px;padding:14px 16px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-width:0}
+.empty{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:20px 0}
+.dr{display:grid;grid-template-columns:minmax(84px,30%) 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dr:last-child{border-bottom:0}
+.dr dt{color:var(--muted);font-weight:600}
+.dr dd{margin:0;overflow-wrap:anywhere}
+dl.list{margin:0;display:flex;flex-direction:column}
+details{background:var(--card);border-radius:14px;padding:0 14px}
+details[open]{padding-bottom:12px}
+summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;color:var(--muted);font-weight:500}
+details[open] summary::after{content:"–"}
+details>*:not(summary){margin-top:6px}
+.chip{display:inline-flex;align-self:flex-start;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--tint);color:var(--primary);white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.err{background:var(--err-bg);color:var(--error)} .chip.neu{background:var(--neu-bg);color:var(--neu)}
+.chip.draft{background:none;box-shadow:inset 0 0 0 1.5px var(--neu);color:var(--neu)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border-radius:16px;padding:14px 16px;background:var(--card)}
+.stat b{display:block;font:700 30px/1.05 var(--font-display);color:var(--primary);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.copyrow{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:6px 6px 6px 14px}
+.cl{display:flex;flex-direction:column;min-width:0}
+.url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.tally{width:100%;border-collapse:collapse;font-size:14px}
+.tally td{padding:6px 0;vertical-align:middle}
+.tally .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;padding-left:10px}
+.bar-v{height:8px;border-radius:4px;background:var(--tint);margin-top:4px;overflow:hidden}
+.bar-v i{display:block;height:100%;background:var(--primary)}
+.hr{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.hr::before,.hr::after{content:"";flex:1;height:1px;background:var(--line)}
+a{color:var(--primary);font-weight:600}
+/* list headers with + */
+.lh{display:flex;align-items:center;justify-content:space-between;margin-top:6px;min-height:48px}
+.lh .sec{margin:0}
+.plus{width:48px;height:48px;margin-right:-8px;border:0;background:none;color:var(--primary);display:grid;place-items:center;cursor:pointer}
+.plus svg{box-sizing:content-box;padding:8px;border-radius:50%;background:var(--tint);transition:transform .15s}
+.plus[aria-expanded="true"] svg{transform:rotate(45deg)}
+.addrow{display:flex;gap:8px;align-items:center}
+.addrow input{flex:1;min-width:0}
+.addbtn{width:48px;height:48px;flex:none;border:0;border-radius:14px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.plus svg{transition:none}}
+/* discover: two centred options */
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:24px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;padding:10px 28px;border-radius:22px;text-align:center;min-width:220px}
+.pickic{width:88px;height:88px;border-radius:28px;background:var(--tint);color:var(--primary);display:grid;place-items:center;margin-bottom:8px}
+.pick:active .pickic{background:var(--primary);color:var(--on-primary)}
+.pick b{font:700 20px/1.2 var(--font-display);letter-spacing:-.01em}
+.pick>span:last-child{color:var(--muted);font-size:14px}
+.hr.or{width:100%;max-width:220px}
+/* learn more */
+.ltabs{display:flex;gap:4px;background:var(--card);border-radius:14px;padding:4px}
+.ltab{flex:1;min-height:48px;border:0;border-radius:11px;background:none;font-weight:600;cursor:pointer;color:var(--muted)}
+.ltab[aria-selected="true"]{background:var(--surface);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps li>div{min-width:0}
+.steps b{display:block}
+.steps p{color:var(--muted)}
+.sn{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--primary);display:grid;place-items:center;font:700 14px var(--font-display);flex:none}
+/* creator page */
+.chead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding-top:4px}
+.av.xl{width:84px;height:84px;font-size:28px;margin-bottom:6px}
+.cbio{text-align:center;max-width:46ch;align-self:center}
+.ctr{text-align:center}
+.foot{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.foot .btn{color:var(--muted)}
+.fol{min-height:48px;border:0;background:none;padding:0 0 0 12px;margin-left:auto;cursor:pointer;flex:none}
+.fol span{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--primary);color:var(--on-primary);font-weight:700;font-size:14px}
+.fol.on span{background:var(--tint);color:var(--primary)}
+/* empty creator page */
+.nolist{flex:1;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--muted)}
+.nolist .ic{width:64px;height:64px;border-radius:50%;background:var(--tint);color:var(--primary);display:grid;place-items:center}
+.optf{display:flex;flex-direction:column;gap:2px}
+.lh.sm{margin-top:0}
+.lbl{font-weight:600;font-size:14px}
+/* dialog */
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:grid;place-items:end center;padding:16px}
+@media (min-width:720px){.scrim{place-items:center}}
+.dlg{background:var(--surface);border-radius:22px;padding:22px 20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;max-height:90dvh;overflow:auto}
+.dlg .row{justify-content:flex-end}
+/* ===== DESKTOP SHELL (overrides the mobile layout above) ===== */
+:root{--logo:url(data:image/png;base64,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);--ph:48px;--side:252px;--rail:320px;--main:720px}
+body{background:var(--ground)}
+body::before{display:none}
+.app{max-width:none;margin:0;border:0;border-radius:0;background:var(--ground);padding-top:var(--ph);min-height:100dvh}
+.proto{position:fixed;inset:0 0 auto 0;height:var(--ph);z-index:30;border-radius:0;flex-wrap:nowrap;overflow-x:auto;padding-block:0;align-items:center;border-bottom:1px solid var(--line)}
+.shell{flex:1;display:grid;grid-template-columns:var(--side) minmax(0,1fr);align-items:start}
+/* sidebar */
+.side{position:sticky;top:var(--ph);height:calc(100dvh - var(--ph));display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px 16px;gap:18px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px;border:0;background:none;cursor:pointer;text-align:left}
+.brand i{display:block;width:30px;height:34px;background:var(--logo) center/contain no-repeat;flex:none}
+.brand b{font:700 19px/1.1 var(--font-display);letter-spacing:-.015em}
+#tabs{position:static;background:none;box-shadow:none;border-radius:0;display:block;z-index:auto}
+#tabs[hidden]{display:block}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav .tab{flex:none;min-height:46px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;border-radius:14px;font-size:15px;font-weight:600;color:var(--text);text-align:left;transition:background .12s}
+.nav .tab:hover{background:var(--card)}
+.nav .tab svg{padding:0;width:22px;height:22px;border-radius:0;background:none!important;color:var(--muted)}
+.nav .tab[aria-current="page"]{background:var(--tint);color:var(--primary)}
+.nav .tab[aria-current="page"] svg{color:var(--primary)}
+.nav .badge{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--primary);color:var(--on-primary);font-size:12px;font-weight:700;display:grid;place-items:center}
+.navlab{font:700 11px/1 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:4px 14px 8px}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.acct{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card);min-width:0}
+.acct .cm{display:flex;flex-direction:column;min-width:0}
+.acct b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct span.s{font-size:12.5px;color:var(--muted)}
+.sidefoot .btn{min-height:44px}
+/* column, bar, body */
+.col{min-width:0;display:flex;flex-direction:column}
+.bar{top:var(--ph);background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(8px);box-shadow:none;padding:0}
+.bar-in{max-width:calc(var(--main) + var(--rail) + 28px + 64px);margin:0 auto;padding:0 32px;min-height:72px;gap:10px}
+.bar-t{flex:1;font-size:24px;letter-spacing:-.02em}
+.bar .iconbtn{margin-left:0;background:var(--surface);border:1px solid var(--line)}
+.bar .iconbtn:hover{background:var(--card)}
+.bar .qrbtn{margin-left:0;margin-right:0}
+.bar .modepill,.bar .join,.bar .fol{margin-left:8px}
+.bar .join{background:var(--primary);color:var(--on-primary);border-radius:14px;padding:0 20px;min-height:44px}
+.dsearch{margin-left:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 6px 0 14px;width:300px;color:var(--muted);transition:box-shadow .12s}
+.dsearch:focus-within{box-shadow:0 0 0 2px var(--primary);border-color:var(--primary)}
+.dsearch input{border:0;background:none;min-height:44px;padding:0 4px;border-radius:0;flex:1;min-width:0}
+.dsearch input:focus-visible{outline:none}
+.dsearch kbd{font:600 11px var(--font-body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.body{max-width:calc(var(--main) + var(--rail) + 28px + 64px);margin:0 auto;padding:4px 32px 48px;width:100%;display:grid;grid-template-columns:minmax(0,var(--main)) var(--rail);gap:28px;align-items:start}
+.body.norail{grid-template-columns:minmax(0,var(--main))}
+.body.norail #rail{display:none}
+main#main{padding:28px 32px 32px;background:var(--surface);border:0;border-radius:22px;min-height:calc(100dvh - var(--ph) - 72px - 52px)}
+.rail{position:sticky;top:calc(var(--ph) + 72px + 4px);display:flex;flex-direction:column;gap:16px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 18px 10px;display:flex;flex-direction:column;gap:6px}
+.rcard h3{margin:0 0 4px;font:700 11.5px/1.2 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.rcard .crow{min-height:58px;padding:8px 6px;margin-inline:-6px;width:calc(100% + 12px);border-radius:12px;border-bottom:0}
+.rcard .crow:hover{background:var(--card)}
+.rcard .av{width:38px;height:38px;font-size:13px}
+.rcard p{font-size:14px;color:var(--muted);padding-bottom:8px}
+.rcard .btn{margin-bottom:8px}
+.rcard .big{display:flex;align-items:baseline;gap:8px;padding-bottom:6px}
+.rcard .big b{font:700 34px/1 var(--font-display);letter-spacing:-.02em}
+.rcard .big span{color:var(--muted);font-size:14px}
+.rcard .more{font-weight:700;color:var(--primary);background:none;border:0;cursor:pointer;text-align:left;padding:6px 0 12px;font-size:14px;min-height:40px}
+.rcard.hero{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.rcard.hero h3,.rcard.hero p{color:color-mix(in srgb,var(--on-primary) 82%,transparent)}
+.rcard.hero .btn{background:var(--on-primary);border-color:var(--on-primary);color:var(--primary)}
+.rcard.hero .btn.text{background:none;border-color:transparent;color:var(--on-primary)}
+.rcard .hl{font:700 20px/1.2 var(--font-display);letter-spacing:-.01em;margin:0 0 2px}
+.rcard.hero .hl{color:var(--on-primary)}
+/* content tuned for width */
+main .h1{font-size:30px}
+.hub{display:none}
+main .mid{flex-direction:row;align-items:stretch;justify-content:center;gap:20px;padding:24px 0}
+main .mid .hr.or{display:none}
+main .pick{flex:1;min-width:0;min-height:230px;justify-content:center;padding:32px 20px;background:var(--card);border-radius:22px;transition:background .15s,transform .15s}
+main .pick:hover{background:var(--tint);transform:translateY(-2px)}
+main .banner{font-size:16px;padding:18px 20px;text-align:left;border-radius:18px}
+main .clist:has(>.crow .av),main .clist:has(>.crow2 .av){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+main .clist .cm{min-width:0}main .clist .cm b,main .clist .cm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main .clist:has(>.crow .av)>.crow,main .clist:has(>.crow2 .av)>.crow2{border:0;background:var(--card);border-radius:16px;padding:10px 12px;min-height:72px;transition:background .12s,border-color .12s}
+main .clist>.crow:hover,main .clist>.crow2:hover{background:var(--tint)}
+main .clist:has(>.crow .av)>.crow:last-child,main .clist:has(>.crow2 .av)>.crow2:last-child{border-bottom:0}
+main .crow2 .crow{border:0!important;padding:0}
+.crow:hover{background:var(--card)}
+.btn:not([disabled]):hover{filter:brightness(.97)}
+.btn.fill:not([disabled]):hover{filter:brightness(1.12)}
+.dlg{max-width:480px}
+@media (max-width:1180px){:root{--rail:280px}.dsearch{width:220px}}
+@media (max-width:1040px){.body{grid-template-columns:minmax(0,1fr)}.rail{display:none}:root{--side:76px}.brand b,.nav .tab span,.navlab,.acct .cm,.sidefoot .btn span{display:none}.nav .tab{justify-content:center;padding:0}.nav .badge{position:absolute;margin:0;transform:translate(14px,-12px)}.side{padding-inline:10px}.acct{justify-content:center}.sidefoot .btn{display:none}.bar .modepill{display:inline-flex}}
+
+.bar .modepill{display:none}
+main .mid{flex:none}
+main form.stack>button[type=submit].btn.fill{align-self:flex-start;min-width:160px}
+
+:root[data-theme="dark"] .brand i{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand i{filter:invert(1)}}
+</style>
+
+<div class="app" id="app">
+  <div class="proto g" id="proto"></div>
+  <div class="shell">
+    <aside class="side" aria-label="Sidebar">
+      <button class="brand" data-act="home" aria-label="FAKA iAction home"><i aria-hidden="true"></i><b>FAKA iAction</b></button>
+      <nav class="tabs" id="tabs" aria-label="Main"></nav>
+      <div class="sidefoot" id="sidefoot"></div>
+    </aside>
+    <div class="col">
+      <header class="bar" id="bar"></header>
+      <div class="body" id="body"><main id="main" tabindex="-1"></main><aside class="rail" id="rail" aria-label="Summary"></aside></div>
+    </div>
+  </div>
+</div>
+<div id="modal"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pad=n=>String(n).padStart(2,'0');
+const fmtT=iso=>{const d=new Date(iso);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()+', '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' UTC'};
+const inputT=iso=>{if(!iso)return'';const d=new Date(iso);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+const parseT=s=>{const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(s.trim());if(!m)return NaN;return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])};
+const money=n=>{const p=n.toFixed(2).split('.');return 'ZAR '+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'.'+p[1]};
+const rand=n=>'R'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const dur=m=>{const h=Math.floor(m/60),r=m%60,o=[];if(h)o.push(h+' hour'+(h>1?'s':''));if(r)o.push(r+' minute'+(r>1?'s':''));return o.join(' ')};
+const cap=n=>n>100?'100+':String(n);
+let uid=100;const nid=p=>p+(++uid);
+const KIND={request:'Request',vote:'Vote',shoutout:'Shout-out',bid:'Bid',tip:'Tip'};
+
+/* ---------- mock data (dates are relative to today so nothing goes stale) ---------- */
+const D=(n,h,m)=>{const d=new Date();d.setUTCDate(d.getUTCDate()+n);d.setUTCHours(h||0,m||0,0,0);return d.toISOString()};
+function seed(){
+  const items=(a)=>a.map((x,i)=>({id:'i'+(i+1),title:x[0],artist:x[1],avail:x[2]!==false}));
+  const base={desc:'',opensAt:null,closesAt:null,paid:false,optSource:'own',playlistId:'',options:[],maxLen:2000,deadlineMode:'none',minutes:60,requireAccept:false,votesPer:1,guests:true,maxTotal:null,allowRepeat:false,extraOn:false,extraQ:'',extraMax:500,version:1,tally:{}};
+  const mk=o=>Object.assign({},base,o);
+  return {
+    CREATORS:[
+      {handle:'djsbu',name:'DJ Sbu',cat:'DJ',city:'Soweto',country:'South Africa',langs:['zu','en'],bio:'Amapiano and deep house from Soweto. Weekend sets, birthdays and street parties. Tell me what you want to hear.',links:[['Instagram','https://example.com/djsbu'],['Mixes','https://example.com/djsbu/mixes']]},
+      {handle:'lerato',name:'Lerato Vibes',cat:'TikTok creator',city:'Johannesburg',country:'South Africa',langs:['en','st'],bio:'Dance challenges and daily shout-outs.',links:[]},
+      {handle:'ntando',name:'Ntando Plays',cat:'YouTuber',city:'Durban',country:'South Africa',langs:['zu','en'],bio:'Live game streams. You pick what I play next.',links:[]},
+      {handle:'zodwa',name:'Zodwa Beats',cat:'DJ',city:'Cape Town',country:'South Africa',langs:['en','xh'],bio:'House and Afro-soul sets across the Cape.',links:[]},
+      {handle:'thabomix',name:'Thabo Mix',cat:'DJ',city:'Pretoria',country:'South Africa',langs:['en','tn'],bio:'Gqom and amapiano for the weekend.',links:[]},
+      {handle:'naledilive',name:'Naledi Live',cat:'TikTok creator',city:'Soweto',country:'South Africa',langs:['zu','en'],bio:'Live shout-outs and duets.',links:[]},
+      {handle:'sizwegames',name:'Sizwe Gaming',cat:'YouTuber',city:'Johannesburg',country:'South Africa',langs:['en'],bio:'Weekly streams. Chat decides the next level.',links:[]}
+    ],
+    PL:[
+      {id:'pl1',handle:'djsbu',name:'Friday set',archived:false,items:items([['Ngizokulinda','Mlindo'],['Jerusalema','Master KG'],['Sunrise Groove','Lwazi'],['Soweto Nights','Naledi K'],['Kasi Lights','Zee Beats'],['Unavailable song','',false]])},
+      {id:'pl2',handle:'djsbu',name:'Sunday chill',archived:false,items:items([['Slow Burn','Naledi K'],['Golden Hour','Lwazi'],['Evening Tide','Zee Beats']])}
+    ],
+    ACTS:[
+      mk({id:'a1',handle:'djsbu',kind:'request',slug:'friday-song-requests',title:'Friday song requests',desc:'Pick a song from tonight\'s list. I play what I can.',state:'LIVE',closesAt:D(15,23,0),optSource:'playlist',playlistId:'pl1',deadlineMode:'set',minutes:60,requireAccept:true,extraOn:true,extraQ:'Who is it for?',extraMax:80,maxTotal:200}),
+      mk({id:'a2',handle:'djsbu',kind:'vote',slug:'song-of-the-night',title:'Song of the night',desc:'One vote each. The winner closes the set.',state:'LIVE',closesAt:D(15,23,0),options:[{id:'o1',label:'Sunrise Groove – Lwazi',avail:true},{id:'o2',label:'Soweto Nights – Naledi K',avail:true},{id:'o3',label:'Kasi Lights – Zee Beats',avail:true}],tally:{o1:14,o2:9,o3:6}}),
+      mk({id:'a3',handle:'djsbu',kind:'shoutout',slug:'birthday-shout-outs',title:'Birthday shout-outs',desc:'Send a birthday message. I read the best ones out.',state:'LIVE',guests:false,requireAccept:true,deadlineMode:'closes',closesAt:D(15,23,0),extraOn:true,extraQ:'Who is it for?',extraMax:80,maxLen:300}),
+      mk({id:'a4',handle:'djsbu',kind:'bid',slug:'queue-jump-bids',title:'Queue jump bids',desc:'Bid to move your song up the queue.',state:'LIVE',paid:true,minBid:10,step:5}),
+      mk({id:'a5',handle:'djsbu',kind:'vote',slug:'best-opener',title:'Best opener of the month',state:'LIVE',closesAt:D(-6,22,0),options:[{id:'p1',label:'Amapiano warm-up',avail:true},{id:'p2',label:'Deep house sunrise',avail:true},{id:'p3',label:'Kwaito classics',avail:true}],tally:{p1:22,p2:31,p3:12}}),
+      mk({id:'a6',handle:'djsbu',kind:'request',slug:'late-night-requests',title:'Late-night requests',state:'PAUSED',optSource:'playlist',playlistId:'pl2'}),
+      mk({id:'a7',handle:'djsbu',kind:'request',slug:'amapiano-sunday',title:'Amapiano Sunday',desc:'Requests for the Sunday afternoon set.',state:'DRAFT',optSource:'playlist',playlistId:'pl2'}),
+      mk({id:'a8',handle:'djsbu',kind:'shoutout',slug:'heritage-braai-shout-outs',title:'Heritage braai shout-outs',state:'LIVE',opensAt:D(12,18,0),closesAt:D(12,23,0),maxLen:500})
+    ],
+    SUBS:[
+      {id:'act_01J8M2Q4TK',actionId:'a1',owner:'member',from:'Thandi',choice:'Jerusalema – Master KG',optId:'i2',note:'It\'s my birthday!',extra:'My sister Naledi',state:'SUBMITTED',sent:D(-1,20,14),fulfilBy:D(-1,21,14)},
+      {id:'act_01J8M2R9WB',actionId:'a5',owner:'member',from:'Thandi',choice:'Deep house sunrise',optId:'p2',state:'SUBMITTED',sent:D(-8,19,2)},
+      {id:'act_01J8K7ZP31',actionId:'a1',owner:'member',from:'Thandi',choice:'Sunrise Groove – Lwazi',optId:'i3',state:'REJECTED',reason:'Already played tonight.',sent:D(-9,20,40),fulfilBy:D(-9,21,40)},
+      {id:'act_01J8N5C0HD',actionId:'a3',owner:'member',from:'Thandi',message:'Happy 30th to my sister Naledi! Play her something from the 2000s.',extra:'Naledi',state:'SUBMITTED',review:true,sent:D(0,6,5),fulfilBy:D(15,23,0)},
+      {id:'act_01J8N1AA42',actionId:'a1',owner:'other',from:'Sipho',choice:'Soweto Nights – Naledi K',optId:'i4',note:'',state:'ACCEPTED',sent:D(-1,19,50),fulfilBy:D(-1,20,50)},
+      {id:'act_01J8N1BB77',actionId:'a1',owner:'other',from:null,choice:'Jerusalema – Master KG',optId:'i2',note:'For the whole crew',state:'SUBMITTED',sent:D(-1,20,31),fulfilBy:D(-1,21,31)},
+      {id:'act_01J8N2AA41',actionId:'a3',owner:'other',from:'Nomsa',message:'Happy birthday Lwazi, 25 today! Big love from the whole Soweto crew.',extra:'Lwazi',state:'SUBMITTED',review:true,sent:D(0,9,12),fulfilBy:D(15,23,0)},
+      {id:'act_01J8N2BB52',actionId:'a3',owner:'other',from:'Kagiso',message:'Shout-out to the Orlando East stokvel, see you all on Saturday!',extra:'Orlando East stokvel',state:'SUBMITTED',review:true,sent:D(0,10,40),fulfilBy:D(15,23,0)},
+      {id:'act_01J8N2CC63',actionId:'a3',owner:'other',from:'Palesa',message:'Congratulations to my brother Tumelo on his new job!',extra:'Tumelo',state:'SUBMITTED',review:true,sent:D(0,11,5),fulfilBy:D(15,23,0)},
+      {id:'act_01J8N1CC15',actionId:'a3',owner:'other',from:'Sipho',message:'Greetings to everyone at the Mofolo braai!',extra:'Mofolo crew',state:'SUBMITTED',review:true,sent:D(-1,21,2),fulfilBy:D(15,23,0)},
+      {id:'act_01J8N1DD90',actionId:'a1',owner:'other',from:'Lindiwe',choice:'Sunrise Groove – Lwazi',optId:'i3',state:'FULFILLED',sent:D(-3,20,5),fulfilBy:D(-3,21,5)},
+      {id:'act_01J8N1EE08',actionId:'a1',owner:'other',from:null,choice:'Kasi Lights – Zee Beats',optId:'i5',state:'EXPIRED',sent:D(-4,20,50),fulfilBy:D(-4,21,50)},
+      {id:'act_01J8N1FF63',actionId:'a2',owner:'other',from:'Sipho',choice:'Soweto Nights – Naledi K',optId:'o2',state:'SUBMITTED',sent:D(-1,21,20)}
+    ],
+    LEDGER:[
+      {id:'l1',handle:'djsbu',actionId:'a4',from:'Sipho',what:'Jerusalema – Master KG',amount:500,status:'SETTLED',at:D(-21,20,40)},
+      {id:'l2',handle:'djsbu',actionId:'a4',from:'Lindiwe',what:'Sunrise Groove – Lwazi',amount:650,status:'SETTLED',at:D(-14,21,5)},
+      {id:'l3',handle:'djsbu',actionId:'a4',from:'Thandi',what:'Ngizokulinda – Mlindo',amount:450,status:'SETTLED',at:D(-9,19,30)},
+      {id:'l4',handle:'djsbu',actionId:'a4',from:'Guest',what:'Soweto Nights – Naledi K',amount:500,status:'SETTLED',at:D(-8,22,10)},
+      {id:'l5',handle:'djsbu',actionId:'a4',from:'Sipho',what:'Kasi Lights – Zee Beats',amount:400,status:'PENDING',at:D(-3,20,15)},
+      {id:'l6',handle:'djsbu',actionId:'a4',from:'Guest',what:'Jerusalema – Master KG',amount:300,status:'PENDING',at:D(-2,21,45)},
+      {id:'l7',handle:'djsbu',actionId:'a4',from:'Lindiwe',what:'Sunrise Groove – Lwazi',amount:200,status:'PENDING',at:D(-1,22,0)}
+    ]
+  };
+}
+let DB=seed();
+const CR=h=>DB.CREATORS.find(c=>c.handle===h);
+const roleOf=h=>{const c=CR(h);return c&&c.cat==='DJ'?'DJ':'creator'};
+const ACT=id=>DB.ACTS.find(a=>a.id===id);
+const SUB=id=>DB.SUBS.find(s=>s.id===id);
+const PLS=id=>DB.PL.find(p=>p.id===id);
+const effState=a=>{const t=Date.now();if(a.state==='OFF')return'OFF';if(a.state==='DRAFT')return'DRAFT';if(a.state==='PAUSED')return'PAUSED';if(a.closesAt&&Date.parse(a.closesAt)<t)return'CLOSED';if(a.opensAt&&Date.parse(a.opensAt)>t)return'PUBLISHED';return'OPEN'};
+const CSTATE={DRAFT:'Draft: only you can see it',PUBLISHED:'Published: visible, not open yet',OPEN:'Open',PAUSED:'Paused',CLOSED:'Closed: its end time has passed',OFF:'Turned off'};
+const CCHIP={DRAFT:'draft',PUBLISHED:'',OPEN:'ok',PAUSED:'warn',CLOSED:'neu',OFF:'neu'};
+const opts=a=>{if(a.optSource==='playlist'){const p=PLS(a.playlistId);return p?p.items.map(i=>({id:i.id,label:i.title+(i.artist?' – '+i.artist:''),avail:i.avail})):[]}return a.options};
+const myHandle=()=>S.me&&S.me.handle;
+const myLedger=()=>DB.LEDGER.filter(l=>l.handle===myHandle()).sort((x,y)=>Date.parse(y.at)-Date.parse(x.at));
+const sumL=(l,st)=>l.filter(x=>!st||x.status===st).reduce((a,x)=>a+x.amount,0);
+const myActs=()=>DB.ACTS.filter(a=>a.handle===myHandle());
+const mySubs=()=>DB.SUBS.filter(s=>{const a=ACT(s.actionId);return a&&a.handle===myHandle()});
+const waitingItems=()=>mySubs().filter(s=>ACT(s.actionId).kind!=='vote'&&s.state==='SUBMITTED').sort((x,y)=>Date.parse(x.sent)-Date.parse(y.sent));
+const focusOn=()=>{if(!inCM()||S.route.n!=='chome')return false;const n=waitingItems().length;if(n<=4)S.focusOff=false;return S.focusManual||(n>4&&!S.focusOff)};
+const partOfDay=()=>{const h=new Date().getHours();return h<12?'morning':h<18?'afternoon':'night'};
+const waitingN=()=>mySubs().filter(s=>ACT(s.actionId).kind!=='vote'&&s.state==='SUBMITTED').length;
+
+/* ---------- state ---------- */
+const newDisc=()=>({q:'',types:[],kinds:[],tab:'all'});
+const freshS=()=>({role:'guest',mode:'creator',route:{n:'discover'},stack:[],f:{},ui:{},flash:null,modal:null,follows:new Set(['zodwa']),focusOff:false,focusManual:false,newAcct:false,hide:new Set(),name:'Thandi',guestTook:false,me:null,ret:null,retStack:[],ident:'t••••@example.com',disc:newDisc(),signin:{},focusId:null});
+let S=freshS();
+const isMember=()=>S.role!=='guest';
+const isCreator=()=>S.role==='creator';
+const ownSubs=()=>DB.SUBS.filter(s=>s.owner==='member'&&!S.hide.has(s.id));
+const hasContent=()=>S.follows.size>0||ownSubs().length>0;
+const browseMode=()=>isMember()&&hasContent();
+const inCM=()=>isCreator()&&S.mode==='creator';
+const fv=(n,d)=>Object.prototype.hasOwnProperty.call(S.f,n)?S.f[n]:d;
+const MEMBER_ONLY=['following','profile','becomecreator'];
+const ROOTS=['discover','activity','following','profile','chome','cactions','cqueue','cmore','cprofile'];
+
+/* ---------- navigation ---------- */
+function initF(r){
+  switch(r.n){
+    case'discover':case'search':return{q:S.disc.q};
+    case'cqueue':return{state:r.state||'',ca:r.ca||''};
+    case'cactions':return{state:r.state||''};
+    case'becomecreator':return{name:S.name,country:'ZA'};
+    case'profile':return{name:S.name};
+    case'cpedit':{const c=S.me,L=(c.links||[]).filter(l=>/^https?:\/\//.test(l[1])),o={name:c.name,kind:c.cat,city:c.city||'',country:c.country||'',bio:c.bio||''};[0,1,2].forEach(i=>{o['l'+(i+1)+'a']=L[i]?L[i][0]:'';o['l'+(i+1)+'u']=L[i]?L[i][1]:''});return o}
+    case'cplaylist':{const p=PLS(r.id);return{plname:p?p.name:''}}
+    case'cform':{
+      if(r.id){const a=ACT(r.id);return{title:a.title,desc:a.desc,opens:inputT(a.opensAt),closes:inputT(a.closesAt),src:a.optSource,playlist:a.playlistId,maxLen:String(a.maxLen),dl:a.deadlineMode,mins:String(a.minutes),accept:a.requireAccept,votes:String(a.votesPer),guests:a.guests,maxTotal:a.maxTotal?String(a.maxTotal):'',repeat:a.allowRepeat,extra:a.extraOn,extraQ:a.extraQ,extraMax:String(a.extraMax)}}
+      return{title:'',slug:'',desc:'',opens:'',closes:'',src:'own',playlist:'',maxLen:'2000',dl:'none',mins:'60',accept:false,votes:'1',guests:true,maxTotal:'',repeat:false,extra:false,extraQ:'',extraMax:'500'}}
+  }
+  return{};
+}
+function go(r,o){
+  o=o||{};
+  if(r.n==='search'&&r.fresh){S.disc=newDisc();r={n:'search'}}
+  if(r.n==='discover'&&o.root)S.disc=newDisc();
+  if(MEMBER_ONLY.includes(r.n)&&!isMember()){S.ret=r;S.retStack=S.stack.slice();r={n:'signin'}}
+  if(o.root)S.stack=[];else if(!o.replace)S.stack.push(S.route);
+  S.route=r;S.f=initF(r);S.ui={};S.flash=o.flash||null;S.modal=null;
+  render();window.scrollTo(0,0);
+}
+function back(){if(!S.stack.length)return;S.route=S.stack.pop();S.f=initF(S.route);S.ui={};S.flash=null;S.modal=null;render();window.scrollTo(0,0)}
+const rr=()=>render();
+const goA=(r,root)=>'data-go="'+esc(JSON.stringify(r))+'"'+(root?' data-root="1"':'');
+
+/* ---------- components ---------- */
+const H1=t=>'<h1 class="h1">'+esc(t)+'</h1>';
+const H2=t=>'<h2 class="h2">'+esc(t)+'</h2>';
+const H1r=t=>'<h1 class="sr">'+esc(t)+'</h1>';
+const SEC=t=>'<h2 class="sec">'+esc(t)+'</h2>';
+const PLUS='<path d="M12 5v14M5 12h14"/>';
+const listHead=(t,o)=>'<div class="lh"><h2 class="sec">'+esc(t)+'</h2>'+(o?'<button class="plus" '+(o.go?goA(o.go):'data-act="'+o.act+'"')+' aria-label="'+esc(o.label)+'"'+(o.exp!==undefined?' aria-expanded="'+o.exp+'"':'')+'>'+sv(PLUS,20)+'</button>':'')+'</div>';
+const addRow=(form,fields,label)=>'<form data-form="'+form+'" novalidate><div class="addrow">'+fields.map(f=>'<input id="f_'+f.name+'" name="'+f.name+'" value="'+esc(fv(f.name,''))+'" placeholder="'+esc(f.ph)+'" aria-label="'+esc(f.ph)+'" maxlength="120" autocomplete="off">').join('')+'<button class="addbtn" type="submit" aria-label="'+esc(label)+'">'+sv(PLUS,22)+'</button></div>'+fields.map(f=>(S.ui.err||{})[f.name]?'<p class="ferr">'+esc(S.ui.err[f.name])+'</p>':'').join('')+'</form>';
+function optField(o){
+  const k='open_'+o.name,open=S.ui[k]!==undefined?S.ui[k]:!!fv(o.name,'');
+  return '<div class="optf"><div class="lh sm"><span class="lbl">'+esc(o.label)+' <span class="opt">(optional)</span></span><button type="button" class="plus" data-act="toggleOpt" data-arg="'+o.name+'" aria-label="'+(open?'Hide ':'Add ')+esc(o.label)+'" aria-expanded="'+open+'">'+sv(PLUS,20)+'</button></div>'+(open?field(Object.assign({},o,{sr:1,opt:0})):'')+'</div>';
+}
+const H3=t=>'<h3 class="h3">'+esc(t)+'</h3>';
+const P=(t,c)=>'<p class="'+(c||'')+'">'+esc(t)+'</p>';
+const notice=(t,err)=>'<div class="notice'+(err?' err':'')+'" role="'+(err?'alert':'status')+'">'+t+'</div>';
+const flash=()=>S.flash?notice(esc(S.flash.text),S.flash.err):'';
+const errorNotice=(m,retry)=>notice('<span>'+esc(m)+'</span>'+(retry?'<button class="btn" data-act="retry">Try again</button>':''),true);
+const chip=(k,t)=>'<span class="chip '+k+'">'+esc(t)+'</span>';
+const dr=(l,v)=>'<div class="dr"><dt>'+esc(l)+'</dt><dd>'+v+'</dd></div>';
+const problemBox=()=>{const p=S.ui.problems;if(!p||!p.length)return'';return '<div class="notice err" role="alert" tabindex="-1" id="problems"><span class="nt">There is a problem</span><ul>'+p.map(x=>'<li>'+(x.label?esc(x.label)+': ':'')+esc(x.msg)+'</li>').join('')+'</ul></div>'};
+function field(o){
+  const id='f_'+o.name,v=String(fv(o.name,o.def||'')),err=(S.ui.err||{})[o.name];
+  const ctl=o.rows?'<textarea id="'+id+'" name="'+o.name+'" rows="'+o.rows+'"'+(o.max?' maxlength="'+o.max+'"':'')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+'>'+esc(v)+'</textarea>'
+    :'<input id="'+id+'" name="'+o.name+'" type="'+(o.type||'text')+'" value="'+esc(v)+'"'+(o.max?' maxlength="'+o.max+'"':'')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+(o.mode?' inputmode="'+o.mode+'"':'')+' autocomplete="off">';
+  return '<div class="field"><label'+(o.sr?' class="sr"':'')+' for="'+id+'">'+esc(o.label)+(o.opt?' <span class="opt">(optional)</span>':'')+'</label>'+(o.hint?'<p class="hint">'+esc(o.hint)+'</p>':'')+ctl+(o.max&&o.rows?'<p class="count" data-count="'+o.name+'" data-max="'+o.max+'">'+v.length+' of '+o.max+' characters</p>':'')+(err?'<p class="ferr">'+esc(err)+'</p>':'')+'</div>';
+}
+function radios(o){
+  const cur=fv(o.name,o.def);
+  return '<fieldset><legend>'+esc(o.legend)+'</legend>'+(o.hint?'<p class="hint">'+esc(o.hint)+'</p>':'')+o.options.map((x,i)=>{
+    const id='r_'+o.name+'_'+i;
+    return '<label class="opt-row'+(x.dis?' dis':'')+'" for="'+id+'"><input type="radio" id="'+id+'" name="'+o.name+'" value="'+esc(x.value)+'"'+(cur===x.value?' checked':'')+(x.dis?' disabled':'')+(o.rr?' data-rr':'')+'><span>'+esc(x.label)+'</span>'+(x.sub?'<span class="sub">'+esc(x.sub)+'</span>':'')+'</label>';
+  }).join('')+((S.ui.err||{})[o.name]?'<p class="ferr">'+esc(S.ui.err[o.name])+'</p>':'')+'</fieldset>';
+}
+const check=(o)=>'<label class="opt-row" for="c_'+o.name+'"><input type="checkbox" id="c_'+o.name+'" name="'+o.name+'"'+(fv(o.name,o.def)?' checked':'')+(o.rr?' data-rr':'')+'><span>'+esc(o.label)+'</span></label>';
+function select(o){
+  const cur=fv(o.name,o.def||'');
+  return '<div class="field"><label class="'+(o.sr?'sr':'')+'" for="s_'+o.name+'">'+esc(o.label)+'</label><select id="s_'+o.name+'" name="'+o.name+'"'+(o.rr?' data-rr':'')+'>'+o.options.map(x=>'<option value="'+esc(x[0])+'"'+(cur===x[0]?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>'+((S.ui.err||{})[o.name]?'<p class="ferr">'+esc(S.ui.err[o.name])+'</p>':'')+'</div>';
+}
+const copyLink=(label,url,id)=>'<div class="copyrow"><div class="cl"><span class="small muted">'+esc(label)+'</span><span class="url mono">'+esc(url)+'</span></div><button class="btn" type="button" data-act="copy" data-arg="'+esc(url)+'" data-st="cp_'+id+'" aria-label="Copy link">Copy</button></div><span class="small muted" id="cp_'+id+'" aria-live="polite"></span>';
+const shareBlock=(name,url)=>copyLink('Share '+name,url,'share');
+const pubUrl=(h,slug)=>'/@'+h+(slug?'/'+slug:'');
+function tally(a){
+  const o=opts(a),tot=Math.max(1,...o.map(x=>a.tally[x.id]||0));
+  return '<table class="tally"><caption class="muted small" style="text-align:left;padding-bottom:4px">Votes for each option</caption><tbody>'+o.map(x=>{const n=a.tally[x.id]||0;return '<tr><td>'+esc(x.label)+'<div class="bar-v"><i style="width:'+Math.round(n/tot*100)+'%"></i></div></td><td class="n">'+n+'</td></tr>'}).join('')+'</tbody></table>';
+}
+const notFound=(msg)=>H1('We could not find that page.')+P(msg||'The link may be wrong, or this page has been taken down.','muted')+'<button class="btn fill" '+goA({n:'discover'},1)+'>Go to Discover</button>';
+const modeSwitch=()=>{
+  if(!isCreator())return'';
+  const cm=inCM();
+  return '<div class="modebar"><span>'+(cm?'Creator mode':'Fan mode')+'</span><button class="btn text" data-act="mode" data-arg="'+(cm?'fan':'creator')+'">'+(cm?'Switch to fan mode':'Switch to creator mode')+'</button></div>';
+};
+
+/* ---------- fan state labels ---------- */
+const FL=rl=>({SUBMITTED:['Submitted','The '+rl+' has it and has not answered yet.'],ACCEPTED:['Accepted','The '+rl+' has accepted it.'],FULFILLED:['Fulfilled','The '+rl+' has marked it as done.'],COMPLETED:['Completed','This is finished.'],REJECTED:['Rejected','The '+rl+' declined it.'],EXPIRED:['Expired','The deadline passed before the '+rl+' fulfilled it.'],CANCELLED:['Cancelled','It was cancelled.'],FAILED:['Failed','Something went wrong and it did not go through.'],NOTSENT:['Not sent yet','It has not reached the '+rl+'.']});
+const FCHIP={SUBMITTED:'',ACCEPTED:'warn',FULFILLED:'ok',COMPLETED:'ok',REJECTED:'err',EXPIRED:'neu',CANCELLED:'neu',FAILED:'err',NOTSENT:'neu'};
+function fanLabel(s){
+  const a=ACT(s.actionId),rl=roleOf(a.handle),F=FL(rl);let l=F[s.state]||F.FAILED;
+  if(a.kind==='vote'&&s.state==='SUBMITTED')l=effState(a)==='CLOSED'?['Counted','Voting has closed and your vote was counted.']:['Submitted','Your vote is in. The results are shown here when voting closes.'];
+  if(s.state==='CANCELLED'&&s.byOff)l=['Cancelled','The '+rl+' turned this off, so it was cancelled.'];
+  return l;
+}
+const QLABEL={SUBMITTED:'Waiting for your answer',ACCEPTED:'Accepted, not fulfilled yet',FULFILLED:'Fulfilled',COMPLETED:'Completed',REJECTED:'Rejected',EXPIRED:'Expired: the deadline passed',CANCELLED:'Cancelled',FAILED:'Failed',NOTSENT:'Not sent yet'};
+const qState=s=>ACT(s.actionId).kind==='vote'&&s.state==='SUBMITTED'?'COMPLETED':s.state;
+const subTitle=s=>{const a=ACT(s.actionId);return a.title};
+
+/* ---------- screens: participant ---------- */
+const SC={};
+SC.notfound=()=>notFound();
+
+const ini=n=>n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const sv=(p,z)=>'<svg width="'+(z||22)+'" height="'+(z||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const P_QR='<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2"/>';
+const P_SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
+const P_FILT='<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>';
+const P_CHEV='<path d="M9 5l7 7-7 7"/>';
+const crow=c=>'<button class="crow" '+goA({n:'creator',handle:c.handle})+'><span class="av">'+esc(ini(c.name))+'</span><span class="cm"><b>'+esc(c.name)+'</b><span>@'+esc(c.handle)+' · '+esc(c.cat)+(c.city?' · '+esc(c.city):'')+'</span></span><span class="chev">'+sv(P_CHEV,18)+'</span></button>';
+
+const pick=(attrs,icon,title,sub)=>'<button class="pick" '+attrs+'><span class="pickic">'+sv(icon,36)+'</span><b>'+title+'</b><span>'+sub+'</span></button>';
+SC.discover=()=>flash()+(browseMode()?modeSwitch()+SC.search(null,'Discover'):H1r('Discover')+modeSwitch()+(isMember()?'':'<div class="banner">Interact and support your favorite content creators on every platform be it in-person or online</div>')+'<div class="mid">'
+  +pick('data-act="scan"',P_QR,'Scan QR code','Open a creator\'s page')
+  +'<div class="hr or">or</div>'
+  +pick(goA({n:'search',fresh:1}),P_SEARCH,'Search creators','Find by name or handle')
+  +'</div>'+(isMember()?'':'<button class="btn text" style="align-self:center" '+goA({n:'learn'})+'>Learn more about FAKA iAction</button>'));
+
+const LEARN={
+  participate:{steps:[
+    ['Find a creator','Scan the QR code at an event, on a stream or on a poster. Or search by name or handle.'],
+    ['Pick something to take part in','Open one of their Creator Actions: a Request for a song or item, a Vote, or a Shout-out with a short message.'],
+    ['Send it','Most need no account. Some are for members only, and joining takes a minute with a one-time code.'],
+    ['Follow what happens','Activity shows each one as Submitted, Accepted, Fulfilled or Rejected. Vote results appear when voting closes.']
+  ],note:'If a creator sets a deadline and does not fulfil your request in time, it expires. Follow creators to find them again fast. Paying with bids and tips is not available yet.',cta:['Find a creator',{n:'search',fresh:1}]},
+  creator:{steps:[
+    ['Become a creator','From your Profile choose Become a creator. Pick a handle, a name, your kind of creator and your country.'],
+    ['Create a Creator Action','Choose a Request, Vote or Shout-out. Add a title and choices or a playlist, set when it opens and closes, and decide if guests can take part. It saves as a draft.'],
+    ['Publish and share','Publish when you are ready, then share your page link. You can pause, resume or turn it off for good.'],
+    ['Answer what people send','Activity lists everything sent, oldest first. Accept, mark as fulfilled, or reject with a reason. Vote results stay private until voting closes.']
+  ],note:'A playlist lets one list serve many Requests. Bids and tips are set up on the FAKA iAction website for now.',cta:['Become a creator',{n:'becomecreator'}]}
+};
+SC.learn=()=>{
+  const t=S.ui.tab||'participate',c=LEARN[t];
+  return H1('How FAKA iAction works')
+   +'<div class="ltabs" role="tablist" aria-label="Who is it for">'+[['participate','Participate'],['creator','Creator']].map(x=>'<button class="ltab" role="tab" id="lt_'+x[0]+'" aria-selected="'+(t===x[0])+'" aria-controls="lp" data-act="learnTab" data-arg="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'
+   +'<div id="lp" role="tabpanel" aria-labelledby="lt_'+t+'" class="stack"><ol class="steps">'+c.steps.map((x,i)=>'<li><span class="sn">'+(i+1)+'</span><div><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div></li>').join('')+'</ol>'
+   +'<p class="small muted">'+esc(c.note)+'</p>'
+   +(t==='creator'&&isCreator()?'':'<button class="btn fill" style="align-self:flex-start" '+goA(c.cta[1])+'>'+c.cta[0]+'</button>')+'</div>';
+};
+
+const FTYPES=['DJ','YouTuber','TikTok creator'],FKINDS=[['request','Request'],['shoutout','Shout-out'],['vote','Vote'],['bid','Bid']];
+const showTabs=()=>isMember()&&S.follows.size>=1;
+const hasKind=(c,k)=>DB.ACTS.some(a=>a.handle===c.handle&&a.kind===k&&a.state!=='DRAFT'&&a.state!=='OFF');
+function resultsHtml(){
+  const d=S.disc,q=(d.q||'').toLowerCase().replace(/^@/,'').trim(),fol=showTabs()&&d.tab==='following';
+  const list=DB.CREATORS.filter(c=>(!q||[c.name,c.handle,c.bio,c.cat].join(' ').toLowerCase().includes(q))&&(!d.types.length||d.types.includes(c.cat))&&(!d.kinds.length||d.kinds.some(k=>hasKind(c,k)))&&(!fol||S.follows.has(c.handle)));
+  const n=S.ui.sn||6,filt=q||d.types.length||d.kinds.length;
+  const none='No creators match.';
+  const nf=!list.length&&q&&!fol;
+  return SEC(fol?'Following':filt?'Results':'Popular and nearby')+(nf?'<div class="nolist"><span class="ic">'+sv(P_SEARCH,28)+'</span><b>Creator not found</b><p class="small">Check the spelling, or invite them to join FAKA iAction.</p><button class="btn fill" data-act="invite">Invite creator to join</button></div>':list.length?'<div class="clist">'+list.slice(0,n).map(crow).join('')+'</div>'+(list.length>n?'<button class="btn" data-act="more" data-key="sn" data-def="6" data-inc="6">Show more</button>':''):P(none,'muted'));
+}
+const fchips=(g,items,sel)=>items.map(x=>'<button type="button" class="fchip" data-act="ftog" data-arg="'+g+'|'+esc(x[0])+'" aria-pressed="'+sel.includes(x[0])+'">'+esc(x[1])+'</button>').join('');
+SC.search=(r,title)=>{
+  const d=S.disc,open=S.ui.filters!==undefined?S.ui.filters:fOn()>0;
+  return H1r(title||'Search creators')+'<div class="sbar"><label class="sfield"><span aria-hidden="true">'+sv(P_SEARCH,20)+'</span><input id="f_q" name="q" value="'+esc(fv('q',''))+'" placeholder="Search creators" aria-label="Search creators" autocomplete="off"></label><button class="fbtn'+(fOn()?' on':'')+'" data-act="filters" aria-expanded="'+open+'" aria-label="Filters'+(fOn()?', '+fOn()+' on':'')+'">'+sv(P_FILT,20)+'</button></div>'
+   +(open?'<div class="fpanel"><fieldset><legend>Type</legend><div class="fchips">'+fchips('t',FTYPES.map(x=>[x,x]),d.types)+'</div></fieldset><fieldset><legend>Actions</legend><div class="fchips">'+fchips('k',FKINDS,d.kinds)+'</div></fieldset>'+(fOn()?'<button type="button" class="btn text" style="align-self:flex-start" data-act="fclear">Clear filters</button>':'')+'</div>':'')
+   +(showTabs()?'<div class="ltabs" role="tablist" aria-label="Show">'+[['all','All'],['following','Following']].map(x=>'<button class="ltab" role="tab" aria-selected="'+(d.tab===x[0])+'" data-act="stab" data-arg="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>':'')
+   +'<div id="results" class="stack">'+resultsHtml()+'</div>';
+};
+
+function pubState(a){
+  if(a.paid)return['Paying is not available yet','neu'];
+  const e=effState(a);
+  if(e==='OPEN')return['Open now','ok'];
+  if(e==='PUBLISHED')return[a.opensAt?'Opens '+fmtT(a.opensAt):'Not open yet','warn'];
+  if(e==='PAUSED')return['Paused','warn'];
+  return['Not open right now','neu'];
+}
+const P_SHARE='<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>';
+const P_FLAG='<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>';
+SC.creator=(r)=>{
+  const c=CR(r.handle);if(!c)return notFound();
+  const acts=DB.ACTS.filter(a=>a.handle===c.handle&&a.state!=='DRAFT'&&a.state!=='OFF');
+  const n=S.ui.cp||5,url=pubUrl(c.handle);
+  const links=c.links.filter(l=>/^https?:\/\//.test(l[1]));
+  return flash()+'<div class="chead"><span class="av xl">'+esc(ini(c.name))+'</span><h1 class="h1">'+esc(c.name)+'</h1><p class="muted small">'+esc(c.cat)+(c.city?' · '+esc(c.city):'')+'</p></div>'
+   +(c.bio?'<p class="cbio">'+esc(c.bio)+'</p>':'')
+   +(links.length?'<p class="small ctr">'+links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>').join(' · ')+'</p>':'')
+   +'<h2 class="sec ctr">Take part</h2>'
+   +(acts.length?'<div class="stack">'+acts.slice(0,n).map(a=>{const p=pubState(a);return '<button class="tile hz" '+goA({n:'action',handle:c.handle,slug:a.slug})+'><span><span class="tt">'+esc(a.title)+'</span><br><span class="ts">'+KIND[a.kind]+'</span></span>'+chip(p[1],p[0])+'</button>'}).join('')+'</div>'+(acts.length>n?'<button class="btn" data-act="more" data-key="cp" data-def="5" data-inc="5">Show more</button>':''):'<div class="nolist"><span class="ic">'+sv('<path d="M4 13l2-7h12l2 7v5H4z"/><path d="M4 13h5l1 2h4l1-2h5"/>',30)+'</span><p>'+esc(c.name)+' has nothing open right now.</p></div>')
+   +'<div class="foot"><div class="row"><button class="btn text" data-act="copy" data-arg="'+esc(url)+'" data-st="cp_share" aria-label="Share creator link">'+sv(P_SHARE,18)+'Share creator</button><button class="btn text" data-act="report" data-arg="'+esc(c.handle)+'">'+sv(P_FLAG,18)+'Report</button></div><span class="small muted" id="cp_share" aria-live="polite"></span></div>';
+};
+
+function howBullets(a){
+  const rl=roleOf(a.handle),b=[];
+  if(a.kind==='vote'){if(a.closesAt)b.push('Voting closes at '+fmtT(a.closesAt)+'.');b.push('The results are shown once voting closes.','You cannot change your vote after you send it.');if(a.votesPer>1)b.push('You can vote up to '+a.votesPer+' times.')}
+  else if(a.closesAt)b.push('Open until '+fmtT(a.closesAt)+'.');
+  if(a.paid&&a.kind==='bid')b.push('Lowest bid: '+money(a.minBid)+', in steps of '+money(a.step)+'.');
+  if(a.paid&&a.kind==='tip')b.push('Tips from '+money(5)+' up to '+money(500)+'.');
+  if(a.kind!=='vote'&&a.kind!=='tip'){
+    if(a.deadlineMode==='set')b.push('The '+rl+' has '+dur(a.minutes)+' after you send it to fulfil it. If they do not, it expires.');
+    if(a.deadlineMode==='closes')b.push('The '+rl+' has until this closes to fulfil it. If they do not, it expires.');
+  }
+  if(a.kind==='shoutout')b.push('Messages are checked automatically before they are sent. The '+rl+' then reviews them.');
+  return b;
+}
+SC.action=(r)=>{
+  const c=CR(r.handle),a=DB.ACTS.find(x=>x.handle===r.handle&&x.slug===r.slug);
+  if(!c||!a||a.state==='DRAFT')return notFound();
+  const e=effState(a),o=opts(a),u=S.ui;
+  let avail='',form=false;
+  if(a.paid)avail='Paying on FAKA iAction is not available yet, so you cannot take part in this yet.';
+  else if(e==='PUBLISHED')avail=a.opensAt?'This opens at '+fmtT(a.opensAt)+'.':'This is not open yet.';
+  else if(e==='PAUSED')avail='The '+roleOf(a.handle)+' has paused this. Please check back later.';
+  else if(e==='CLOSED'||e==='OFF')avail='This is not open right now.';
+  else if(!a.guests&&!isMember())avail='members';
+  else form=true;
+  const showOpts=(a.kind==='request'||a.kind==='vote')&&!form;
+  let body='';
+  if(avail==='members')body=notice('<span>Only members can take part in this.</span><button class="btn fill" data-act="signin">Sign in to take part</button>');
+  else if(avail)body=notice(esc(avail));
+  if(showOpts&&o.length)body+=SEC(a.kind==='vote'?'Options':'What you can ask for')+'<ul class="b small">'+o.map(x=>'<li>'+esc(x.label)+(x.avail?'':' – not available')+'</li>').join('')+'</ul>';
+  if(form){
+    const n=u.on||4,label=a.kind==='vote'?'Choose what you vote for':'Choose what you ask for';
+    body=problemBox()+'<form data-form="take" class="stack" novalidate>'
+     +(a.kind!=='shoutout'?'<fieldset><legend class="h3">'+label+'</legend>'+o.slice(0,n).map((x,i)=>'<label class="opt-row'+(x.avail?'':' dis')+'" for="ch'+i+'"><input type="radio" id="ch'+i+'" name="choice" value="'+x.id+'"'+(fv('choice','')===x.id?' checked':'')+(x.avail?'':' disabled')+'><span>'+esc(x.label)+'</span>'+(x.avail?'':'<span class="sub">Not available</span>')+'</label>').join('')+((u.err||{}).choice?'<p class="ferr">'+esc(u.err.choice)+'</p>':'')+'</fieldset>'+(o.length>n?'<button class="btn" type="button" data-act="more" data-key="on" data-def="4" data-inc="4">Show more choices</button>':''):'')
+     +(a.kind==='shoutout'?field({name:'message',label:'Your message',rows:4,max:a.maxLen}):'')
+     +(a.kind==='request'?optField({name:'note',label:'Note to the '+roleOf(a.handle),rows:2,max:500}):'')
+     +((a.kind==='request'||a.kind==='shoutout')&&a.extraOn?optField({name:'extra',label:a.extraQ,max:a.extraMax}):'')
+     +P(isMember()?'Sending as '+S.name+'.':'No account needed. Saved on this device.','small muted')
+     +'<button class="btn fill" type="submit">'+(a.kind==='vote'?'Send my vote':a.kind==='shoutout'?'Send my shout-out':'Send my request')+'</button></form>';
+  }
+  const hb=howBullets(a).filter(x=>!/^(Open until|Voting closes)/.test(x));
+  const meta=a.closesAt?(a.kind==='vote'?'Voting closes ':'Open until ')+fmtT(a.closesAt):'';
+  return flash()+'<span class="eyebrow">'+KIND[a.kind]+' · '+esc(c.name)+'</span>'+H1(a.title)+(a.desc?P(a.desc,'muted'):'')+(meta?'<p class="small muted">'+esc(meta)+'</p>':'')
+   +(hb.length?'<details><summary>How it works</summary><ul class="b small">'+hb.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')
+   +body;
+};
+
+const refCode=()=>String(myHandle()||S.name||'fan').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)+'7K2';
+const joinUrl=()=>isMember()?'/join?ref='+refCode():'/join';
+const P_INVITE='<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5M18 8v6M15 11h6"/>';
+const shareRow=(h)=>'<div class="row" style="justify-content:center">'+(h?'<button class="btn text" data-act="copy" data-arg="'+esc(pubUrl(h))+'" data-st="cp_k">'+sv(P_SHARE,18)+'Share creator</button>':'')+'<button class="btn text" data-act="copy" data-arg="'+esc(joinUrl())+'" data-st="cp_k">'+sv(P_INVITE,18)+'Invite a friend</button></div><span class="small muted" id="cp_k" aria-live="polite"></span>';
+const keepOffer=(h)=>'<div class="card kept"><b>Keep your history on any device</b><p class="small muted">Create a free account to see this anywhere.</p><button class="btn fill" data-act="signin">Join or sign in</button>'+shareRow(h)+'</div>';
+const shareWidget=(h)=>'<div class="card kept"><b>Spread the word</b><p class="small muted">Share this creator, or invite a friend to FAKA iAction.</p>'+shareRow(h)+'<div class="refc"><span class="small muted">Your referral code</span><span class="mono refcode">'+esc(refCode())+'</span><button class="btn" type="button" data-act="copy" data-arg="'+esc(refCode())+'" data-st="cp_k" aria-label="Copy referral code">Copy code</button></div></div>';
+
+SC.status=(r)=>{
+  const s=SUB(r.id);if(!s)return notFound();
+  const a=ACT(s.actionId),c=CR(a.handle),l=fanLabel(s),rows=[];
+  if(a.kind==='vote')rows.push(dr('Your vote',esc(s.choice)));else if(s.choice)rows.push(dr('Your choice',esc(s.choice)));
+  if(s.note)rows.push(dr('Your note',esc(s.note)));
+  if(s.message){rows.push(dr('Your message',esc(s.message)));if(s.review&&s.state==='SUBMITTED')rows.push(dr('Review','The '+roleOf(a.handle)+' will review your message.'))}
+  if(s.extra)rows.push(dr('Extra detail',esc(s.extra)));
+  rows.push(dr('Sent',fmtT(s.sent)));
+  if(s.fulfilBy&&a.kind!=='vote')rows.push(dr('Deadline',fmtT(s.fulfilBy)));
+  rows.push(dr('Reference','<span class="mono">'+esc(s.id)+'</span>'));
+  return '<span class="eyebrow">'+KIND[a.kind]+' · '+esc(a.title)+' · '+esc(c.name)+'</span>'
+   +'<div class="stack" style="gap:6px"><h1 class="h1">'+esc(l[0])+'</h1><p class="muted">'+esc(l[1])+'</p></div>'
+   +(s.state==='REJECTED'&&s.reason?'<div class="card"><b>The '+roleOf(a.handle)+' said</b><p>'+esc(s.reason)+'</p></div>':'')
+   +'<dl class="list">'+rows.join('')+'</dl>'
+   +(a.kind==='vote'?SEC('Results')+(effState(a)==='CLOSED'?tally(a):P('Shown here when voting closes.','muted')):'')
+   +(s.owner==='guest'?keepOffer(a.handle):s.owner==='member'?shareWidget(a.handle):'');
+};
+
+SC.activity=()=>{
+  const q=fv('sq','').toLowerCase().trim();
+  const all=(isMember()?ownSubs():DB.SUBS.filter(s=>s.owner==='guest')).sort((x,y)=>Date.parse(y.sent)-Date.parse(x.sent));
+  const txtOf=s=>{const a=ACT(s.actionId),c=CR(a.handle);return[a.title,c.name,s.choice,s.message,fanLabel(s)[0]].join(' ').toLowerCase()};
+  const mine=q?all.filter(s=>txtOf(s).includes(q)):all;
+  const n=S.ui.ac||5;
+  const head=H1r('Activity')+(isMember()&&S.guestTook?notice('Guest activity on this device is not in your account yet.'):'')+(sOpen()?searchBox('Search activity'):'');
+  if(!all.length)return head+'<div class="empty"><b>Nothing here yet</b><p class="muted small">Requests, votes and shout-outs you send show up here.</p><button class="btn fill" style="margin-top:8px" '+goA({n:'search',fresh:1})+'>Find a creator</button></div>'+(!isMember()?keepOffer():'');
+  if(!mine.length)return head+P('Nothing matches.','muted')+(!isMember()?keepOffer():'');
+  return head+byDay(mine.slice(0,n),x=>x.sent).map(g=>'<h2 class="sec dayh">'+dayLabel(g.iso)+'</h2><div class="stack">'+g.l.map(s=>{
+    const a=ACT(s.actionId),c=CR(a.handle),l=fanLabel(s);
+    const what=s.choice||(s.message?(s.message.length>60?s.message.slice(0,60)+'…':s.message):'');
+    return '<button class="tile" '+goA({n:'status',id:s.id})+'><span class="tt">'+esc(a.title)+'</span><span class="ts">'+KIND[a.kind]+' · '+esc(c.name)+(what?' · '+esc(what):'')+'</span><span class="meta">'+chip(FCHIP[s.state]||'',l[0])+'<span class="small muted">'+fmtT(s.sent).split(', ')[1]+'</span></span></button>';
+  }).join('')+'</div>').join('')+(mine.length>n?'<button class="btn" data-act="more" data-key="ac" data-def="5" data-inc="5">Show older</button>':'')+(!isMember()?keepOffer():'');
+};
+
+SC.following=()=>{
+  const l=[...S.follows].map(CR).filter(Boolean);
+  return flash()+H1r('Following')+(l.length?'<div class="clist">'+l.map(c=>'<div class="crow2">'+crow(c).replace('<span class="chev">'+sv(P_CHEV,18)+'</span>','')+'<button class="btn" data-act="unfollow" data-arg="'+c.handle+'" aria-label="Unfollow '+esc(c.name)+'">Unfollow</button></div>').join('')+'</div>'
+   :'<div class="empty"><b>You do not follow anyone yet</b><p class="muted small">Follow a creator from their page.</p><button class="btn fill" style="margin-top:8px" '+goA({n:'search',fresh:1})+'>Find a creator</button></div>');
+};
+
+SC.signin=()=>H1('Sign in or join')+problemBox()
+  +'<form data-form="otp" class="stack" novalidate>'+field({name:'ident',label:'Email or phone',hint:'Phone numbers start with +, like +27 82 123 4567.',mode:'email'})
+  +'<details'+(S.f.sname?' open':'')+'><summary>New here? Add your name</summary>'+field({name:'sname',label:'Your name',opt:1,max:80})+'</details>'
+  +'<button class="btn fill" type="submit">Send me a code</button></form>'
+  +'<div class="hr">or</div>'
+  +'<details'+(S.f.pemail||S.f.ppass?' open':'')+'><summary>Use a password</summary><form data-form="pw" class="stack" novalidate>'+field({name:'pemail',label:'Email address',mode:'email'})+field({name:'ppass',label:'Password',type:'password'})+'<button class="btn" type="submit">Sign in</button></form></details>'
+  +'<div class="row2"><button class="btn" data-act="social" aria-label="Continue with Google">Google</button><button class="btn" data-act="social" aria-label="Continue with Apple">Apple</button></div>';
+
+SC.signincode=()=>H1('Enter your code')+P('Sent to '+(S.signin.ident||'')+'. Prototype: any code works.','muted')+problemBox()
+  +'<form data-form="otpcode" class="stack" novalidate>'+field({name:'otp',label:'Code',mode:'numeric',max:8})+'<button class="btn fill" type="submit">Continue</button></form>'
+  +'<button class="btn text" style="align-self:flex-start" '+goA({n:'signin'})+'>Change email or phone</button>';
+
+const lrow=(r,t,sub)=>'<button class="crow lrow" '+goA(r)+'><span class="cm"><b>'+esc(t)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span><span class="chev">'+sv(P_CHEV,18)+'</span></button>';
+SC.profile=()=>flash()+H1r('Profile')+(isCreator()?grp('Private Profile','Only you see this: your own name and how you sign in. Your public profile is edited from the Profile tab in creator mode.'):'')+(!S.name?notice('Add your name. Creators see it when you take part.'):'')
+  +'<form data-form="name" class="stack" novalidate>'+field({name:'name',label:'Your name',max:80})+'<button class="btn fill" type="submit">Save</button></form>'
+  +'<dl class="list">'+dr('Signed in with',esc(S.ident))+'</dl>'
+  +(!isCreator()?'<button class="tile hz" '+goA({n:'becomecreator'})+'><span><span class="tt">Become a creator</span><br><span class="ts">Let your audience request, vote and send shout-outs.</span></span><span class="chev">'+sv(P_CHEV,18)+'</span></button>':'')
+  +(inCM()?'':profileLinks());
+
+const P_BELL='<path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/>';
+function inboxItems(){
+  if(inCM()){
+    const w=mySubs().filter(x=>ACT(x.actionId).kind!=='vote'&&x.state==='SUBMITTED').map(x=>({t:'New '+KIND[ACT(x.actionId).kind].toLowerCase()+' from '+(x.from||'a guest'),s:ACT(x.actionId).title,at:x.sent,go:{n:'chome'},root:1}));
+    const l=myLedger().filter(x=>x.status==='SETTLED').slice(0,3).map(x=>({t:rand(x.amount)+' settled',s:'From '+x.from+' · '+x.what,at:x.at,go:{n:'cledger'}}));
+    return w.concat(l).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+  }
+  return ownSubs().filter(x=>x.state!=='SUBMITTED').map(x=>{const a=ACT(x.actionId),l=fanLabel(x);return{t:l[0]+' · '+a.title,s:l[1],at:x.sent,go:{n:'status',id:x.id}}}).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+}
+SC.inbox=()=>{
+  const l=inboxItems();
+  return H1r('Inbox')+(l.length?'<div class="stack">'+l.map(x=>'<button class="tile hz" '+goA(x.go,x.root)+'><span><span class="tt">'+esc(x.t)+'</span><br><span class="ts">'+esc(x.s)+' · '+fmtT(x.at)+'</span></span><span class="chev">'+sv(P_CHEV,18)+'</span></button>').join('')+'</div>':'<div class="nolist"><span class="ic">'+sv(P_BELL,30)+'</span><p>Nothing new yet.</p></div>');
+};
+SC.settlement=()=>H1('Settlement settings')+P('Paying with bids and tips is not available yet, so there is nothing to settle.','muted')+P('When it is, you will manage how and where you are paid here.','muted');
+SC.support=()=>H1('Support')+P('Need a hand? Start with how FAKA iAction works.','muted')
+  +'<div class="clist">'+lrow({n:'learn'},'How FAKA iAction works')+'</div>'
+  +notice('Support contact details are not set up in this prototype.');
+const LEGAL={terms:'Terms and conditions',disclaimer:'Disclaimer',privacy:'Privacy policy'};
+SC.legal=(r)=>{const t=LEGAL[r.id];if(!t)return notFound();return H1(t)+notice('Placeholder. The final '+t.toLowerCase()+' text will be added here.')};
+
+SC.becomecreator=()=>H1('Become a creator')+problemBox()
+  +'<form data-form="become" class="stack" novalidate>'
+  +field({name:'handle',label:'Handle',hint:'Your page will be at /@handle. Lower-case letters, numbers and _.',max:31})
+  +field({name:'name',label:'Creator name',max:80})
+  +select({name:'kind',label:'Kind of creator',options:[['','Choose one'],['DJ','DJ'],['TikTok creator','TikTok creator'],['YouTuber','YouTuber']]})
+  +field({name:'country',label:'Country',hint:'Two letters, like ZA.',max:2})
+  +'<button class="btn fill" type="submit">Become a creator</button></form>';
+
+/* ---------- screens: creator ---------- */
+const linkBtn=(r,t,root)=>'<button class="btn text" style="justify-content:flex-start;padding-left:0;font-weight:700;text-align:left" '+goA(r,root)+'>'+esc(t)+'</button>';
+
+const P_GROUP='<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>';
+function itemsBlock(items,inFocus){
+  const hp=S.ui.hp||null,hf=S.ui.hf||'all',hg=S.ui.hg||'none';
+  const kinds=[...new Set(items.map(x=>ACT(x.actionId).kind))];
+  const chips=(k,list,cur)=>'<div class="fchips">'+list.map(x=>'<button type="button" class="fchip" data-act="iset" data-arg="'+k+'|'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+esc(x[1])+'</button>').join('')+'</div>';
+  const list=hf==='all'?items:items.filter(x=>ACT(x.actionId).kind===hf);
+  let body;
+  if(!items.length)body='<div class="nolist sm"><p>Items to action will appear here.</p></div>';
+  else if(!list.length)body=P('No items match.','muted');
+  else if(hg==='type'){const ks=[...new Set(list.map(x=>ACT(x.actionId).kind))];body=ks.map(k=>{const g=list.filter(x=>ACT(x.actionId).kind===k);return '<h3 class="h3 dayh">'+KIND[k]+' ('+g.length+')</h3><div class="stack">'+g.map(qLite).join('')+'</div>'}).join('')}
+  else body='<div class="stack">'+list.map(qLite).join('')+'</div>';
+  return '<div class="lh"><h2 class="sec">Items to action'+(items.length?' ('+items.length+')':'')+'</h2>'+(items.length?'<span class="ctls">'+'<button class="ictl'+(hf!=='all'?' on':'')+'" data-act="ipanel" data-arg="filter" aria-expanded="'+(hp==='filter')+'" aria-label="Filter items">'+sv(P_FILT,20)+'</button><button class="ictl'+(hg!=='none'?' on':'')+'" data-act="ipanel" data-arg="group" aria-expanded="'+(hp==='group')+'" aria-label="Group items">'+sv(P_GROUP,20)+'</button>'+(inFocus?'':'<button class="ictl" data-act="focusnow" aria-label="Switch to focus mode">'+sv('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',20)+'</button>')+'</span>':'')+'</div>'
+   +(hp==='filter'?'<div class="fpanel"><fieldset><legend>Filter</legend>'+chips('f',[['all','All']].concat(kinds.map(k=>[k,KIND[k]])),hf)+'</fieldset></div>':'')
+   +(hp==='group'?'<div class="fpanel"><fieldset><legend>Group</legend>'+chips('g',[['none','None'],['type','Action type']],hg)+'</fieldset></div>':'')
+   +body;
+}
+SC.chome=()=>{
+  const c=S.me,acts=myActs(),open=acts.filter(a=>effState(a)==='OPEN'),drafts=acts.filter(a=>a.state==='DRAFT').length;
+  const items=waitingItems(),fresh=!acts.length,focus=focusOn();
+  if(focus)return flash()+'<button class="focusb" data-act="unfocus"><b>Your '+partOfDay()+' is busy, we have switched to focus mode and you can switch back to normal by tapping this widget</b></button>'+itemsBlock(items,1);
+  return flash()
+   +'<div class="phead"><span class="av lg">'+esc(ini(c.name))+'</span><div class="pinfo"><h1 class="h1">'+esc(c.name)+'</h1><p class="muted small">@'+esc(c.handle)+'</p></div><button class="btn cpbtn" type="button" data-act="copy" data-arg="'+esc(pubUrl(c.handle))+'" data-st="cp_home" aria-label="Copy link to your public page">'+sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',18)+'Copy link</button></div><span class="small muted" id="cp_home" aria-live="polite"></span>'
+   +(myLedger().length?'<button class="tile hz earn" '+goA({n:'cledger'})+'><span><span class="ts">Earnings</span><br><span class="tt big">'+rand(sumL(myLedger()))+'</span></span><span class="chev">'+sv(P_CHEV,18)+'</span></button>':'')
+   +(fresh?'':itemsBlock(items))
+   +(fresh?'':listHead('Actions Open Now',{go:{n:'cnew'},label:'New Creator Action'}))
+   +(fresh?'':open.length?'<div class="stack">'+open.slice(0,20).map(a=>'<button class="tile hz" '+goA({n:'cdetail',id:a.id})+'><span><span class="tt">'+esc(a.title)+'</span><br><span class="ts">'+KIND[a.kind]+'</span></span><span class="chev">'+sv(P_CHEV,18)+'</span></button>').join('')+'</div>':P('Nothing is open right now.'+(drafts?' You have drafts: publish one':''),'muted'))
+   +(fresh?'<div class="nolist"><span class="ic">'+sv(PLUS,30)+'</span><p class="small ctxt">'+(c.cat==='DJ'?'DJ Actions':'Creator Actions')+' let your audience send you requests, votes and shout-outs. Create one, publish it, then share your page.</p><button class="btn fill" '+goA({n:'cnew'})+'>Create your first '+(c.cat==='DJ'?'DJ':'Creator')+' Action</button></div>':'')
+   +(!fresh&&open.length?'<button class="btn text" style="align-self:flex-start" '+goA({n:'cactions',state:'OPEN'},1)+'>See all open</button>':'');
+};
+
+SC.cactions=()=>{
+  const st=fv('state',''),n=S.ui.ca||6;
+  let l=myActs().filter(a=>!st||effState(a)===st);
+  return H1r('Creator Actions')+listHead('Creator Actions',{go:{n:'cnew'},label:'New Creator Action'})+select({name:'state',label:'Show',sr:1,rr:1,options:[['','All']].concat(Object.keys(CSTATE).map(k=>[k,CSTATE[k]]))})
+   +(l.length?'<div class="stack">'+l.slice(0,n).map(a=>{const e=effState(a);return '<button class="tile hz" '+goA({n:'cdetail',id:a.id})+'><span><span class="tt">'+esc(a.title)+'</span><br><span class="ts">'+KIND[a.kind]+(a.paid?' · Paid':'')+'</span></span>'+chip(CCHIP[e],CSTATE[e].split(':')[0])+'</button>'}).join('')+'</div>'+(l.length>n?'<button class="btn" data-act="more" data-key="ca" data-def="6" data-inc="6">Show more</button>':''):P(st?'None here.':'You have no Creator Actions yet.','muted'));
+};
+
+SC.cnew=()=>{
+  const ks=[['request','Request','People ask for a song or item from your list.'],['vote','Vote','People vote on your options.'],['shoutout','Shout-out','People send you a short message.'],['bid','Bid','Set up on the website for now.',1],['tip','Tip','Set up on the website for now.',1]];
+  return H1('What do you want to create?')+'<div class="stack">'+ks.map(k=>k[4]?'<button class="tile" disabled aria-disabled="true"><span class="tt">'+k[1]+'</span><span class="ts">'+k[2]+'</span></button>':'<button class="tile hz" '+goA({n:'cform',kind:k[0]})+'><span><span class="tt">'+k[1]+'</span><br><span class="ts">'+k[2]+'</span></span><span class="chev">'+sv(P_CHEV,18)+'</span></button>').join('')+'</div>';
+};
+
+SC.cform=(r)=>{
+  const a=r.id?ACT(r.id):null;if(r.id&&(!a||a.handle!==myHandle()))return notFound();
+  const kind=a?a.kind:r.kind;if(!KIND[kind])return notFound();
+  const paid=a&&a.paid,live=a&&a.state!=='DRAFT',u=S.ui;
+  const pls=DB.PL.filter(p=>p.handle===myHandle()&&!p.archived);
+  let cfg='';
+  if(paid)cfg=notice('Paying is set up on the FAKA iAction website for now. You can still change the title, description and times here.');
+  else{
+    cfg+=H2('How it works');
+    if(kind==='request'){
+      cfg+=radios({name:'src',legend:'Where the choices come from',def:'own',rr:1,options:[{value:'own',label:'A list I make for this'},{value:'playlist',label:'One of my playlists'}]});
+      if(fv('src','own')==='playlist')cfg+=pls.length?select({name:'playlist',label:'Playlist',options:[['','Choose a playlist']].concat(pls.map(p=>[p.id,p.name]))}):P('You have no playlists yet. Make one under More, Playlists, to use it here.','muted');
+    }
+    if(kind==='shoutout')cfg+=field({name:'maxLen',label:'Longest message, in characters',hint:'Up to 2000.',type:'number',mode:'numeric'});
+    if(kind==='request'||kind==='shoutout'){
+      cfg+=radios({name:'dl',legend:'Deadline to fulfil each one',hint:'What you have not fulfilled by then expires.',def:'none',rr:1,options:[{value:'none',label:'No deadline'},{value:'set',label:'A set time after it is sent'},{value:'closes',label:'When this closes (set a closing time below)'}]});
+      if(fv('dl','none')==='set')cfg+=field({name:'mins',label:'Minutes to fulfil',hint:'60 is one hour.',type:'number',mode:'numeric'});
+      cfg+=check({name:'accept',label:'I accept each one before I fulfil it'});
+    }
+    if(kind==='vote')cfg+=field({name:'votes',label:'Votes per person',type:'number',mode:'numeric'});
+    cfg+=check({name:'guests',label:'People without an account can take part',def:true})+field({name:'maxTotal',label:'Most in total',opt:1,hint:'Leave empty for no limit.',type:'number',mode:'numeric'});
+    if(kind==='request')cfg+=check({name:'repeat',label:'The same choice can be asked for again while one is open'});
+    if(kind==='request'||kind==='shoutout'){
+      cfg+=check({name:'extra',label:'Ask one extra question',rr:1});
+      if(fv('extra',false))cfg+=field({name:'extraQ',label:'The extra question',hint:'Like "Who is it for?"',max:120})+field({name:'extraMax',label:'Longest answer, in characters',hint:'Up to 500.',type:'number',mode:'numeric'});
+    }
+  }
+  return H1((a?'Edit ':'Create a ')+KIND[kind])+(live?notice('A new version applies to new participants only.'):'')+problemBox()
+   +'<form data-form="cform" class="stack" novalidate>'+H2('The basics')+field({name:'title',label:'Title',max:120})
+   +(a?'':field({name:'slug',label:'Link name',hint:'Part of your page link, like song-requests. Cannot be changed later.',max:60}))
+   +field({name:'desc',label:'Description',opt:1,rows:3,max:2000})+cfg
+   +H2('When')+P('UTC. Leave empty to open when published, with no end.','muted')
+   +field({name:'opens',label:'Opens at (UTC)',opt:1,ph:'2026-10-31 20:00',hint:'Format: 2026-10-31 20:00'})+field({name:'closes',label:'Closes at (UTC)',opt:1,ph:'2026-10-31 23:00'})
+   +'<button class="btn fill" type="submit">'+(a?'Save':'Save as a draft')+'</button></form>';
+};
+
+function optRows(a,list,kindOf){
+  return list.map((x,i)=>'<div class="card"><b>'+(i+1)+'. '+esc(x.label)+'</b>'+(x.avail?'':'<p class="small muted">Not available to new participants.</p>')+'<div class="row"><button class="btn" data-act="renameOpt" data-arg="'+a.id+'" data-arg2="'+x.id+'" aria-label="Rename '+esc(x.label)+'">Rename</button><button class="btn" data-act="markOpt" data-arg="'+a.id+'" data-arg2="'+x.id+'" aria-label="Mark '+esc(x.label)+(x.avail?' not available':' available')+'">'+(x.avail?'Mark not available':'Mark available')+'</button><button class="btn dout" data-act="removeOpt" data-arg="'+a.id+'" data-arg2="'+x.id+'" aria-label="Remove '+esc(x.label)+'">Remove</button></div></div>').join('');
+}
+SC.cdetail=(r)=>{
+  const a=ACT(r.id);if(!a||a.handle!==myHandle())return notFound();
+  const e=effState(a),o=opts(a),c=S.me;
+  let manage='';
+  if(e!=='OFF'){
+    manage='<div class="row">'
+     +(e==='DRAFT'?'<button class="btn fill" data-act="publish" data-arg="'+a.id+'">Publish</button>':'')
+     +(e==='OPEN'?'<button class="btn fill" data-act="pause" data-arg="'+a.id+'">Pause</button>':'')
+     +(e==='PAUSED'?'<button class="btn fill" data-act="resume" data-arg="'+a.id+'">Resume</button>':'')
+     +'<button class="btn" '+goA({n:'cform',id:a.id})+'>Edit</button><button class="btn dout" data-act="openOff" data-arg="'+a.id+'">Turn off</button></div>'
+     +(e==='CLOSED'?P('Its end time has passed. Edit it and move the end time to open it again.','muted'):'');
+  }else manage=P('It is turned off for good. It cannot be changed or opened again.','muted');
+  const rows=[dr('Link',esc(pubUrl(c.handle,a.slug)))];
+  if(a.desc)rows.push(dr('Description',esc(a.desc)));
+  rows.push(dr('Free or paid',a.paid?'Paid':'Free'));
+  if(a.paid&&a.kind==='bid')rows.push(dr('Lowest bid',money(a.minBid)+', in steps of '+money(a.step)));
+  if(a.kind!=='vote'&&!a.paid)rows.push(dr('Deadline',a.deadlineMode==='set'?dur(a.minutes)+' after it is sent':a.deadlineMode==='closes'?'When this closes':'None'));
+  if(a.kind==='vote')rows.push(dr('Votes per person',String(a.votesPer)));
+  if(!a.paid)rows.push(dr('Most in total',a.maxTotal?String(a.maxTotal):'No limit'));
+  rows.push(dr('Opens',a.opensAt?fmtT(a.opensAt):'When published'),dr('Closes',a.closesAt?fmtT(a.closesAt):'Never'));
+  if(!a.paid)rows.push(dr('Guests',a.guests?'Anyone can take part':'Members only'));
+  rows.push(dr('Version',String(a.version)));
+  const own=!a.paid&&(a.kind==='request'||a.kind==='vote');
+  let choices='';
+  if(own){
+    choices=listHead('Choices',a.optSource==='playlist'?null:{act:'toggleChoice',label:'Add a choice',exp:!!S.ui.choiceOpen});
+    if(a.optSource==='playlist'){const p=PLS(a.playlistId);choices+=P('The choices come from one of your playlists.')+(p?'<button class="btn" style="align-self:flex-start" '+goA({n:'cplaylist',id:p.id})+'>Open the playlist</button>':'')}
+    else choices+=(S.ui.choiceOpen?addRow('addopt',[{name:'newopt',ph:'New choice'}],'Add choice'):'')+(a.options.length?optRows(a,a.options):P('No choices yet. Tap + to add the first one.','muted'));
+  }
+  return flash()+'<span class="eyebrow">'+KIND[a.kind]+'</span>'+H1(a.title)+chip(CCHIP[e],CSTATE[e])
+   +(a.paid?notice('Paying is set up on the FAKA iAction website for now.'):'')
+   +(e!=='DRAFT'?copyLink('Its public page',pubUrl(c.handle,a.slug),'det'):'')
+   +manage+'<button class="btn text" style="align-self:flex-start" '+goA({n:'cqueue',ca:a.id},1)+'>See what people sent</button>'
+   +'<details><summary>Settings</summary><dl class="list">'+rows.join('')+'</dl></details>'+choices
+   +(a.kind==='vote'?H2(e==='CLOSED'?'Results':'Votes so far')+(e==='CLOSED'?'':P('Only you can see this until voting closes.','muted'))+(Object.values(a.tally).some(v=>v>0)?tally(a):P('No votes yet.','muted')):'');
+};
+
+const QCHIP={SUBMITTED:'',ACCEPTED:'warn',FULFILLED:'ok',COMPLETED:'ok',REJECTED:'err',EXPIRED:'neu',CANCELLED:'neu',FAILED:'err',NOTSENT:'neu'};
+function qBtns(s){
+  const a=ACT(s.actionId),st=qState(s),who=s.from||'A guest';
+  let b='';
+  if(st==='SUBMITTED')b+=a.requireAccept?'<button class="btn fill" data-act="accept" data-arg="'+s.id+'" aria-label="Accept, from '+esc(who)+'">Accept</button>':'<button class="btn fill" data-act="fulfil" data-arg="'+s.id+'" aria-label="Mark fulfilled, from '+esc(who)+'">Mark fulfilled</button>';
+  if(st==='ACCEPTED')b+='<button class="btn fill" data-act="fulfil" data-arg="'+s.id+'" aria-label="Mark fulfilled, from '+esc(who)+'">Mark fulfilled</button>';
+  if(st==='SUBMITTED'||st==='ACCEPTED')b+='<button class="btn dout" data-act="openReject" data-arg="'+s.id+'" aria-label="Reject, from '+esc(who)+'">Reject</button>';
+  return b;
+}
+function qLite(s){
+  const a=ACT(s.actionId),who=s.from||'A guest',what=s.choice||s.message||'',b=qBtns(s);
+  return '<div class="card qlite"><div class="qt"><span class="eyebrow">'+KIND[a.kind]+' · '+esc(a.title)+'</span><span class="small muted">'+fmtT(s.sent)+'</span></div>'+(what?'<b class="qw">'+esc(what)+'</b>':'')+'<span class="small muted">From '+esc(who)+(s.note?' · Note: '+esc(s.note):'')+'</span>'+(b?'<div class="row">'+b+'</div>':'')+'</div>';
+}
+function qCard(s){
+  const a=ACT(s.actionId),st=qState(s),who=s.from||'A guest';
+  let rows=dr('From',esc(who));
+  if(a.kind==='vote')rows+=dr('Vote',esc(s.choice));else if(s.choice)rows+=dr('Asked for',esc(s.choice));
+  if(s.note)rows+=dr('Note',esc(s.note));if(s.message)rows+=dr('Message',esc(s.message));if(s.extra)rows+=dr('Extra detail',esc(s.extra));
+  rows+=dr('Sent',fmtT(s.sent));
+  if(s.fulfilBy&&(st==='SUBMITTED'||st==='ACCEPTED'))rows+=dr('Fulfil by',fmtT(s.fulfilBy));
+  if(st==='REJECTED'&&s.reason)rows+=dr('Reason given',esc(s.reason));
+  const b=qBtns(s);
+  return '<div class="card"><span class="eyebrow">'+KIND[a.kind]+'</span>'+linkBtn({n:'cdetail',id:a.id},a.title+' →')+chip(QCHIP[st]||'',QLABEL[st])+'<dl class="list">'+rows+'</dl>'+(b?'<div class="row">'+b+'</div>':'')+'</div>';
+}
+const P_DOWN='<path d="M6 9l6 6 6-6"/>';
+function qRows(s){
+  const a=ACT(s.actionId),st=qState(s),who=s.from||'A guest';
+  let rows=dr('From',esc(who));
+  if(a.kind==='vote')rows+=dr('Vote',esc(s.choice));else if(s.choice)rows+=dr('Asked for',esc(s.choice));
+  if(s.note)rows+=dr('Note',esc(s.note));if(s.message)rows+=dr('Message',esc(s.message));if(s.extra)rows+=dr('Extra detail',esc(s.extra));
+  rows+=dr('Sent',fmtT(s.sent));
+  if(s.fulfilBy&&(st==='SUBMITTED'||st==='ACCEPTED'))rows+=dr('Fulfil by',fmtT(s.fulfilBy));
+  if(st==='REJECTED'&&s.reason)rows+=dr('Reason given',esc(s.reason));
+  return rows;
+}
+function qRow(s){
+  const a=ACT(s.actionId),st=qState(s),who=s.from||'A guest',open=!!(S.ui.exp||{})[s.id],b=qBtns(s);
+  return '<div class="card qrow"><div class="qr1"><span class="qmain"><b>'+esc(s.choice||s.message||a.title)+'</b><span class="small muted">'+KIND[a.kind]+' · '+esc(a.title)+' · '+esc(who)+'</span></span><span class="qside">'+chip(QCHIP[st]||'',QLABEL[st])+'<button class="exp" data-act="qexp" data-arg="'+s.id+'" aria-expanded="'+open+'" aria-label="'+(open?'Hide':'Show')+' details, from '+esc(who)+'">'+sv(P_DOWN,22)+'</button></span></div>'
+   +(open?'<dl class="list">'+qRows(s)+'</dl>'+(b?'<div class="row">'+b+'</div>':''):'')+'</div>';
+}
+SC.cqueue=()=>{
+  const st=fv('state',''),ca=fv('ca',''),q=fv('sq','').toLowerCase().trim(),n=S.ui.qn||6;
+  let l=mySubs().filter(s=>(!st||qState(s)===st)&&(!ca||s.actionId===ca)&&(!q||[ACT(s.actionId).title,s.from,s.choice,s.message,s.note].join(' ').toLowerCase().includes(q))).sort((x,y)=>Date.parse(x.sent)-Date.parse(y.sent));
+  return flash()+H1r('Activity')
+   +(sOpen()?searchBox('Search activity')+'<div class="row2">'
+   +select({name:'state',label:'Show',sr:1,rr:1,options:[['','Everything sent']].concat(Object.keys(QLABEL).map(k=>[k,QLABEL[k]]))})
+   +select({name:'ca',label:'Creator Action',sr:1,rr:1,options:[['','All']].concat(myActs().map(a=>[a.id,a.title]))})+'</div>':'')
+   +(l.length?byDay(l.slice(0,n),x=>x.sent).map(g=>'<h2 class="sec dayh">'+dayLabel(g.iso)+'</h2><div class="stack">'+g.l.map(qRow).join('')+'</div>').join('')+(l.length>n?'<button class="btn" data-act="more" data-key="qn" data-def="6" data-inc="6">Show more</button>':''):P(st||ca||q?'Nothing here with these filters.':'Nothing here yet.','muted'));
+};
+
+SC.cmore=()=>{
+  const q=fv('sq','').toLowerCase().trim();
+  const items=[{t:'Playlists',s:'Lists of songs or items a Request can be limited to.',go:{n:'cplaylists'}}].filter(x=>!q||(x.t+' '+x.s).toLowerCase().includes(q));
+  return H1r('More')+(sOpen()?searchBox('Search More'):'')+(items.length?items.map(x=>'<button class="tile" '+goA(x.go)+'><span class="tt">'+esc(x.t)+'</span><span class="ts">'+esc(x.s)+'</span></button>').join(''):P('Nothing matches.','muted'));
+};
+
+SC.cplaylists=()=>{
+  const l=DB.PL.filter(p=>p.handle===myHandle());
+  return H1r('Playlists')+listHead('Playlists',{act:'toggleNew',label:'New playlist',exp:!!S.ui.newpl})
+   +(S.ui.newpl?addRow('newpl',[{name:'plnew',ph:'Playlist name'}],'Make the playlist'):'')
+   +(l.length?'<div class="stack">'+l.map(p=>'<button class="tile hz" '+goA({n:'cplaylist',id:p.id})+'><span><span class="tt">'+esc(p.name)+'</span><br><span class="ts">'+p.items.length+' items'+(p.archived?' · Archived':'')+'</span></span><span class="chev">'+sv(P_CHEV,18)+'</span></button>').join('')+'</div>':P('You have no playlists yet.','muted'));
+};
+SC.cplaylist=(r)=>{
+  const p=PLS(r.id);if(!p||p.handle!==myHandle())return notFound();
+  return flash()+H1(p.name)+chip(p.archived?'neu':'ok',p.archived?'Archived':'In use')
+   +'<form data-form="plsave" class="stack" novalidate>'+field({name:'plname',label:'Name',max:80})+'<div class="row"><button class="btn fill" type="submit">Save</button><button class="btn" type="button" data-act="archive" data-arg="'+p.id+'">'+(p.archived?'Use it again':'Archive it')+'</button></div></form>'
+   +listHead('Items',{act:'toggleAdd',label:'Add an item',exp:!!S.ui.addOpen})
+   +(S.ui.addOpen?addRow('additem',[{name:'ititle',ph:'Title'},{name:'iartist',ph:'Artist'}],'Add item'):'')
+   +(p.items.length?'<div class="stack">'+p.items.map((x,i)=>{const lb=x.title+(x.artist?' – '+x.artist:'');return '<div class="card"><b>'+(i+1)+'. '+esc(lb)+'</b>'+(x.avail?'':'<p class="small muted">Not available to choose.</p>')+'<div class="row"><button class="btn" data-act="markItem" data-arg="'+p.id+'" data-arg2="'+x.id+'" aria-label="Mark '+esc(lb)+(x.avail?' not available':' available')+'">'+(x.avail?'Mark not available':'Mark available')+'</button><button class="btn dout" data-act="removeItem" data-arg="'+p.id+'" data-arg2="'+x.id+'" aria-label="Remove '+esc(lb)+'">Remove</button></div></div>'}).join('')+'</div>':P('No items yet. Tap + to add one.','muted'));
+};
+
+const KINDS=[['DJ','DJ'],['TikTok creator','TikTok creator'],['YouTuber','YouTuber']];
+const grp=(t,sub,right)=>'<div class="grp"><div class="grph"><h2 class="h2">'+t+'</h2>'+(right?'<div class="grpa">'+right+'</div>':'')+'</div><p class="small muted">'+sub+'</p></div>';
+const profileLinks=()=>'<div class="clist">'+(isCreator()?lrow({n:'settlement'},'Settlement settings'):'')+lrow({n:'support'},'Support')+lrow({n:'learn'},'Learn more about FAKA iAction')+'</div>'+SEC('Legal')+'<div class="clist">'+lrow({n:'legal',id:'terms'},'Terms and conditions')+lrow({n:'legal',id:'disclaimer'},'Disclaimer')+lrow({n:'legal',id:'privacy'},'Privacy policy')+'</div>'+'<div class="stack" style="margin-top:8px"><button class="btn" data-act="signout">Sign out</button><button class="btn dout" data-act="deactivate">Deactivate account</button><button class="btn dout" data-act="delacct">Delete account</button></div>';
+const LCHIP={PENDING:['warn','Pending'],SETTLED:['ok','Settled']};
+SC.cledger=()=>{
+  const all=myLedger(),t=S.ui.lt||'all',l=t==='all'?all:all.filter(x=>x.status===t.toUpperCase());
+  return H1('Earnings')
+   +'<div class="stats"><div class="stat"><b>'+rand(sumL(all,'SETTLED'))+'</b><span>Settled</span></div><div class="stat"><b>'+rand(sumL(all,'PENDING'))+'</b><span>Pending</span></div></div>'
+   +'<p class="small muted">Pending is received but not yet paid out to you. Settled has been paid out. Total: '+rand(sumL(all))+'.</p>'
+   +'<div class="ltabs" role="tablist" aria-label="Show">'+[['all','All'],['pending','Pending'],['settled','Settled']].map(x=>'<button class="ltab" role="tab" aria-selected="'+(t===x[0])+'" data-act="ltab" data-arg="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'
+   +(l.length?'<div class="stack">'+l.map(x=>{const a=ACT(x.actionId),c=LCHIP[x.status];return '<div class="card lrow2"><div class="lt"><span><b>'+esc(x.what)+'</b><br><span class="small muted">'+esc(a?a.title:'')+' · From '+esc(x.from)+'</span></span><b class="amt">'+rand(x.amount)+'</b></div><div class="lt">'+chip(c[0],c[1])+'<span class="small muted">'+fmtT(x.at)+'</span></div></div>'}).join('')+'</div>':P('Nothing here yet.','muted'));
+};
+SC.cprofile=()=>{
+  const c=S.me,links=(c.links||[]).filter(l=>/^https?:\/\//.test(l[1]));
+  return flash()+H1r('Profile')
+   +grp('Public Profile','What your audience sees on your public page.','<button class="btn sm" '+goA({n:'cpedit'})+' aria-label="Edit public profile">Edit</button><button class="btn sm text" '+goA({n:'creator',handle:c.handle})+' aria-label="Preview public profile">Preview</button>')
+   +'<dl class="list">'+dr('Creator name',esc(c.name))+dr('Handle','@'+esc(c.handle))+dr('Kind of creator',esc(c.cat))+dr('Where',esc([c.city,c.country].filter(Boolean).join(', ')||'Not set'))+dr('Bio',c.bio?esc(c.bio):'Not set')+dr('Links',links.length?links.map(l=>esc(l[0])).join(', '):'None')+'</dl>'
+   +grp('Private Profile','Only you see this: your own name and how you sign in.','<button class="btn sm" '+goA({n:'profile'})+' aria-label="Edit private profile">Edit</button>')
+   +'<dl class="list">'+dr('Your name',S.name?esc(S.name):'Not set')+dr('Signed in with',esc(S.ident))+'</dl>'
+   +profileLinks();
+};
+SC.cpedit=()=>{
+  const c=S.me;
+  return H1('Edit public profile')+P('This is what your audience sees on your public page.','muted')+problemBox()
+   +'<form data-form="cpedit" class="stack" novalidate>'
+   +field({name:'name',label:'Creator name',max:80})
+   +'<dl class="list">'+dr('Handle','@'+esc(c.handle))+'</dl><p class="small muted" style="margin-top:-8px">Your handle is part of your page link, so it cannot be changed here.</p>'
+   +select({name:'kind',label:'Kind of creator',options:KINDS})
+   +'<div class="row2">'+field({name:'city',label:'City',opt:1,max:60})+field({name:'country',label:'Country',opt:1,max:60})+'</div>'
+   +field({name:'bio',label:'Bio',opt:1,rows:4,max:500})
+   +'<fieldset><legend>Links</legend><p class="hint">Up to three. Only web addresses starting with http:// or https:// are shown.</p>'
+   +[1,2,3].map(n=>'<div class="row2">'+field({name:'l'+n+'a',label:'Link '+n+' name',opt:0,max:40,ph:'Instagram'})+field({name:'l'+n+'u',label:'Link '+n+' address',max:200,ph:'https://',mode:'url'})+'</div>').join('')+'</fieldset>'
+   +'<div class="row"><button class="btn text" type="button" data-act="back">Cancel</button><button class="btn fill" type="submit">Save</button></div></form>';
+};
+
+/* ---------- dialogs ---------- */
+const MODALS={
+  off:m=>{const a=ACT(m.id),n=DB.SUBS.filter(s=>s.actionId===a.id&&(s.state==='SUBMITTED'||s.state==='ACCEPTED')).length;
+    return '<h2 class="h2" id="dlgT" style="margin:0">Turn off "'+esc(a.title)+'"?</h2>'+P('Turning it off is for good: nobody can take part any more, and it cannot be opened again.')+P(n?n+(n===1?' open participation will be cancelled.':' open participations will be cancelled.'):'Nothing open will be cancelled.')+P('To stop new people taking part for a while instead, pause it.','muted')+'<div class="row"><button class="btn text" data-act="closeModal">No, keep it</button><button class="btn dfill" data-act="confirmOff" data-arg="'+a.id+'">Yes, turn it off</button></div>'},
+  rename:m=>'<form data-form="rename" class="stack" novalidate><h2 class="h2" id="dlgT" style="margin:0">Rename the option</h2>'+field({name:'m_opt',label:'Option',max:120})+'<div class="row"><button class="btn text" type="button" data-act="closeModal">Cancel</button><button class="btn fill" type="submit">Save option</button></div></form>',
+  reject:m=>'<form data-form="reject" class="stack" novalidate><h2 class="h2" id="dlgT" style="margin:0">Reject it?</h2>'+field({name:'m_reason',label:'Reason',opt:1,hint:'The person who sent it may see this.',max:255})+'<div class="row"><button class="btn text" type="button" data-act="closeModal">Cancel</button><button class="btn dfill" type="submit">Reject it</button></div></form>',
+  scan:m=>'<form data-form="code" class="stack" novalidate><h2 class="h2" id="dlgT" style="margin:0">Scan a QR code</h2><p class="muted">Camera scanning is not available yet. Type the code printed under the QR code instead.</p>'+field({name:'code',label:'Code',ph:'Ab3dEf7hJk'})+'<div class="row"><button class="btn text" type="button" data-act="closeModal">Cancel</button><button class="btn fill" type="submit">Open</button></div></form>',
+  report:m=>{const c=CR(m.handle);return '<form data-form="report" class="stack" novalidate><h2 class="h2" id="dlgT" style="margin:0">Report '+esc(c.name)+'</h2>'+radios({name:'m_why',legend:'Reason',options:[{value:'spam',label:'Spam or scam'},{value:'imp',label:'Pretending to be someone else'},{value:'bad',label:'Offensive or harmful content'},{value:'other',label:'Something else'}]})+field({name:'m_more',label:'Details',opt:1,rows:2,max:500})+'<div class="row"><button class="btn text" type="button" data-act="closeModal">Cancel</button><button class="btn fill" type="submit">Send report</button></div></form>'},
+  tofan:m=>'<h2 class="h2" id="dlgT" style="margin:0">Switch to fan mode?</h2>'+P('You will see FAKA iAction the way a fan does. You can switch back to creator mode at any time.')+'<div class="row"><button class="btn text" type="button" data-act="closeModal">Cancel</button><button class="btn fill" type="button" data-act="mode" data-arg="fan">Switch to fan mode</button></div>',
+  invite:m=>'<h2 class="h2" id="dlgT" style="margin:0">Invite a creator to join</h2>'+P('Send this link to the creator. Your referral code is added to it.')+copyLink('Joining link',joinUrl(),'inv')+'<div class="refc"><span class="small muted">Your referral code</span><span class="mono refcode">'+esc(refCode())+'</span></div><div class="row"><button class="btn fill" type="button" data-act="closeModal">Done</button></div>',
+  deactivate:m=>'<h2 class="h2" id="dlgT" style="margin:0">Deactivate your account?</h2>'+P('You will be signed out. Sign in again whenever you want to come back.')+'<div class="row"><button class="btn text" type="button" data-act="closeModal">Cancel</button><button class="btn dfill" type="button" data-act="doDeactivate">Deactivate</button></div>',
+  delacct:m=>'<h2 class="h2" id="dlgT" style="margin:0">Delete your account?</h2>'+P('This is for good. Your activity and the creators you follow are removed.'+(isCreator()?' Your creator page and Creator Actions are taken down too.':''))+'<div class="row"><button class="btn text" type="button" data-act="closeModal">Cancel</button><button class="btn dfill" type="button" data-act="doDelete">Delete account</button></div>',
+  social:m=>'<h2 class="h2" id="dlgT" style="margin:0">This sign-in method is not available yet</h2><div class="row"><button class="btn fill" data-act="closeModal">Back to sign in</button></div>'
+};
+function renderModal(){
+  const el=$('#modal'),m=S.modal;
+  if(!m){el.innerHTML='';return}
+  el.innerHTML='<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">'+MODALS[m.t](m)+'</div></div>';
+  const f=el.querySelector('input,textarea,button');if(f)f.focus();
+}
+
+/* ---------- actions ---------- */
+let THEME='System';
+const A={};
+const NEWC='thandi';
+function dropNewC(){DB.CREATORS=DB.CREATORS.filter(c=>c.handle!==NEWC);DB.ACTS=DB.ACTS.filter(a=>a.handle!==NEWC);DB.PL=DB.PL.filter(p=>p.handle!==NEWC);DB.SUBS=DB.SUBS.filter(x=>ACT(x.actionId))}
+A.role=v=>{S.focusOff=false;S.focusManual=false;const nw=v==='new',nc=v==='newcreator';dropNewC();if(nc){DB.CREATORS.push({handle:NEWC,name:'Thandi M',cat:'DJ',city:'',country:'South Africa',langs:[],bio:'',links:[]});v='creator'}if(nw)v='member';S.role=v;S.newAcct=nw;if(nw)S.guestTook=false;S.hide=nw?new Set(DB.SUBS.filter(x=>x.owner==='member').map(x=>x.id)):new Set();S.follows=nw?new Set():new Set(['zodwa']);S.mode='creator';S.me=nc?CR(NEWC):v==='creator'?CR('djsbu'):null;S.stack=[];go(v==='creator'?{n:'chome'}:{n:'discover'},{root:1})};
+A.theme=()=>{const r=document.documentElement;THEME=THEME==='System'?'Light':THEME==='Light'?'Dark':'System';if(THEME==='System')delete r.dataset.theme;else r.dataset.theme=THEME.toLowerCase();renderProto()};
+A.reset=()=>{DB=seed();S=freshS();render();window.scrollTo(0,0)};
+A.back=()=>back();A.home=()=>go(inCM()?{n:'chome'}:{n:'discover'},{root:1});
+A.retry=()=>render();
+A.mode=v=>{S.focusOff=false;S.focusManual=false;S.mode=v;go(v==='creator'?{n:'chome'}:{n:'discover'},{root:1})};
+A.follow=h=>{S.follows.add(h);S.flash={text:'You follow this creator now.'};render()};
+A.unfollow=h=>{S.follows.delete(h);S.flash={text:'You no longer follow this creator.'};render()};
+A.signin=()=>{S.ret=S.route.n==='signin'?{n:'discover'}:S.route;S.retStack=S.stack.slice();go({n:'signin'})};
+A.signout=()=>{dropNewC();S.role='guest';S.newAcct=false;S.me=null;S.mode='creator';go({n:'discover'},{root:1})};
+A.askfan=()=>{S.modal={t:'tofan'};renderModal()};
+A.invite=()=>{if(!isMember()){A.signin();return}S.modal={t:'invite'};renderModal()};
+A.deactivate=()=>{S.modal={t:'deactivate'};renderModal()};
+A.delacct=()=>{S.modal={t:'delacct'};renderModal()};
+const leave=(msg)=>{dropNewC();S.role='guest';S.newAcct=false;S.me=null;S.mode='creator';S.follows=new Set();S.disc=newDisc();S.guestTook=false;S.stack=[];S.modal=null;renderModal();go({n:'discover'},{root:1,flash:{text:msg}})};
+A.doDeactivate=()=>leave('Your account is deactivated.');
+A.doDelete=()=>{const h=myHandle();DB.SUBS=DB.SUBS.filter(x=>x.owner!=='member'&&!(h&&ACT(x.actionId)&&ACT(x.actionId).handle===h));if(h){DB.ACTS=DB.ACTS.filter(a=>a.handle!==h);DB.CREATORS=DB.CREATORS.filter(c=>c.handle!==h);DB.LEDGER=DB.LEDGER.filter(l=>l.handle!==h)}leave('Your account is deleted.')};
+A.scan=()=>{S.f.code='';S.ui.err={};S.modal={t:'scan'};renderModal()};
+A.unfocus=()=>{S.focusOff=true;S.focusManual=false;render()};
+A.focusnow=()=>{S.focusManual=true;S.focusOff=false;render()};
+A.ipanel=v=>{S.ui.hp=S.ui.hp===v?null:v;render()};
+A.iset=a=>{const [k,v]=a.split('|');if(k==='f')S.ui.hf=v;else S.ui.hg=v;render()};
+A.qexp=id=>{S.ui.exp=S.ui.exp||{};S.ui.exp[id]=!S.ui.exp[id];render()};
+const sOpen=()=>S.ui.sOpen!==undefined?S.ui.sOpen:!!(fv('sq','')||fv('state','')||fv('ca',''));
+A.tsearch=()=>{const o=!sOpen();S.ui.sOpen=o;if(!o){S.f.sq='';S.f.state='';S.f.ca=''}S.focusId=o?'f_sq':null;render()};
+const searchBox=(ph)=>'<div class="sbar"><label class="sfield"><span aria-hidden="true">'+sv(P_SEARCH,20)+'</span><input id="f_sq" name="sq" value="'+esc(fv('sq',''))+'" placeholder="'+esc(ph)+'" aria-label="'+esc(ph)+'" autocomplete="off"></label></div>';
+const dayKey=iso=>iso.slice(0,10);
+function dayLabel(iso){const k=dayKey(iso),t=new Date().toISOString().slice(0,10),y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(k===t)return'Today';if(k===y)return'Yesterday';const d=new Date(iso);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function byDay(list,get){const g=[];list.forEach(x=>{const k=dayKey(get(x)),l=g.length&&g[g.length-1];if(l&&l.k===k)l.l.push(x);else g.push({k,iso:get(x),l:[x]})});return g}
+const fOn=()=>S.disc.types.length+S.disc.kinds.length;
+A.filters=()=>{S.ui.filters=!(S.ui.filters!==undefined?S.ui.filters:fOn()>0);render()};
+A.ftog=a=>{const [g,v]=a.split('|'),l=g==='t'?S.disc.types:S.disc.kinds,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);S.ui.sn=0;S.ui.filters=true;render()};
+A.fclear=()=>{S.disc.types=[];S.disc.kinds=[];S.ui.sn=0;S.ui.filters=true;render()};
+A.ltab=v=>{S.ui.lt=v;render()};
+A.stab=v=>{S.disc.tab=v;S.ui.sn=0;render()};
+A.toggleNew=()=>{S.ui.newpl=!S.ui.newpl;S.ui.err={};S.focusId=S.ui.newpl?'f_plnew':null;render()};
+A.toggleAdd=()=>{S.ui.addOpen=!S.ui.addOpen;S.ui.err={};S.focusId=S.ui.addOpen?'f_ititle':null;render()};
+A.toggleChoice=()=>{S.ui.choiceOpen=!S.ui.choiceOpen;S.ui.err={};S.focusId=S.ui.choiceOpen?'f_newopt':null;render()};
+A.learnTab=v=>{S.ui.tab=v;S.focusId='lt_'+v;render()};
+A.report=h=>{S.f.m_why='';S.f.m_more='';S.ui.err={};S.modal={t:'report',handle:h};renderModal()};
+A.toggleOpt=n=>{const k='open_'+n,cur=S.ui[k]!==undefined?S.ui[k]:!!fv(n,'');S.ui[k]=!cur;S.focusId=S.ui[k]?'f_'+n:null;render()};
+A.social=()=>{S.modal={t:'social'};renderModal()};
+A.more=(_,el)=>{const k=el.dataset.key;S.ui[k]=(S.ui[k]||+el.dataset.def)+ +el.dataset.inc;render()};
+A.copy=(url,el)=>{
+  const st=document.getElementById(el.dataset.st);
+  const done=()=>{if(st)st.textContent='Link copied.'};
+  const fail=()=>{const u=el.parentNode.querySelector('.url');if(u){const rg=document.createRange();rg.selectNodeContents(u);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg)}if(st)st.textContent=u?'Select the link and copy it.':'Link: '+url};
+  try{navigator.clipboard.writeText(url).then(done,fail)}catch(e){fail()}
+};
+A.closeModal=()=>{S.modal=null;renderModal()};
+A.publish=id=>{
+  const a=ACT(id),o=opts(a).filter(x=>x.avail),pr=[];
+  if(!a.paid){if(a.kind==='request'&&!o.length)pr.push('Add at least one choice that people can ask for.');if(a.kind==='vote'&&o.length<2)pr.push('Add at least two choices to vote on.')}
+  if(a.closesAt&&Date.parse(a.closesAt)<=Date.now())pr.push('The closing time has already passed.');
+  if(pr.length){S.flash={text:'This cannot go live yet. '+pr.join(' '),err:1};render();return}
+  a.state='LIVE';S.flash={text:effState(a)==='OPEN'?'It is published and open.':'It is published. It opens at '+fmtT(a.opensAt)+'.'};render();
+};
+A.pause=id=>{ACT(id).state='PAUSED';S.flash={text:'It is paused. Nobody can take part until you resume it.'};render()};
+A.resume=id=>{ACT(id).state='LIVE';S.flash={text:'It is open again.'};render()};
+A.openOff=id=>{S.modal={t:'off',id};renderModal()};
+A.confirmOff=id=>{
+  const a=ACT(id);DB.SUBS.forEach(s=>{if(s.actionId===id&&(s.state==='SUBMITTED'||s.state==='ACCEPTED')){s.state='CANCELLED';s.byOff=true}});
+  a.state='OFF';S.modal=null;S.flash={text:'It is turned off.'};render();
+};
+A.renameOpt=(aid,el)=>{const a=ACT(aid),x=a.options.find(o=>o.id===el.dataset.arg2);S.f.m_opt=x.label;S.modal={t:'rename',aid,oid:x.id};renderModal()};
+A.markOpt=(aid,el)=>{const x=ACT(aid).options.find(o=>o.id===el.dataset.arg2);x.avail=!x.avail;render()};
+A.removeOpt=(aid,el)=>{const a=ACT(aid);a.options=a.options.filter(o=>o.id!==el.dataset.arg2);render()};
+A.markItem=(pid,el)=>{const x=PLS(pid).items.find(i=>i.id===el.dataset.arg2);x.avail=!x.avail;render()};
+A.removeItem=(pid,el)=>{const p=PLS(pid);p.items=p.items.filter(i=>i.id!==el.dataset.arg2);render()};
+A.archive=pid=>{const p=PLS(pid);p.archived=!p.archived;S.flash={text:p.archived?'It is archived.':'It is in use again.'};render()};
+A.accept=id=>{const s=SUB(id);s.state='ACCEPTED';S.flash={text:'Accepted. '+(s.from||'A guest')+' can see that you have it.'};render()};
+A.fulfil=id=>{const s=SUB(id);s.state='FULFILLED';S.flash={text:'Marked as fulfilled for '+(s.from||'a guest')+'.'};render()};
+A.openReject=id=>{S.f.m_reason='';S.modal={t:'reject',id};renderModal()};
+
+/* ---------- forms ---------- */
+const FORMS={};
+const fail=(pr,E,focus)=>{S.ui.problems=pr;S.ui.err=E||{};S.focusId=focus||'problems';render()};
+FORMS.code=()=>{
+  const v=(S.f.code||'').trim();
+  if(!v){S.ui.err={code:'Type the code printed under the QR code.'};renderModal();return}
+  if(v==='Ab3dEf7hJk'){S.modal=null;go({n:'creator',handle:'djsbu'});return}
+  S.ui.err={code:'That is not a FAKA iAction code. Check it and try again.'};renderModal();
+};
+
+FORMS.take=()=>{
+  const r=S.route,a=DB.ACTS.find(x=>x.handle===r.handle&&x.slug===r.slug),f=S.f,pr=[],E={};
+  if(!a||effState(a)!=='OPEN')return;
+  let choice=null;
+  if(a.kind!=='shoutout'){choice=opts(a).find(x=>x.id===f.choice&&x.avail);if(!choice){E.choice='Choose one of the options.';pr.push({label:'Choice',msg:E.choice})}}
+  else if(!(f.message||'').trim()){E.message='Write your message.';pr.push({label:'Your message',msg:E.message})}
+  if(pr.length)return fail(pr,E);
+  const owner=isMember()?'member':'guest',live=x=>!['CANCELLED','REJECTED','EXPIRED','FAILED'].includes(x.state);
+  if(a.kind==='vote'&&DB.SUBS.filter(s=>s.actionId===a.id&&s.owner===owner&&live(s)).length>=a.votesPer)return fail([{msg:'You have used all your votes for this.'}]);
+  const full='This cannot take any more right now. It may be full, or your choice may already have been asked for.';
+  if(a.maxTotal&&DB.SUBS.filter(s=>s.actionId===a.id&&live(s)).length>=a.maxTotal)return fail([{msg:full}]);
+  if(a.kind==='request'&&!a.allowRepeat&&DB.SUBS.some(s=>s.actionId===a.id&&s.optId===choice.id&&(s.state==='SUBMITTED'||s.state==='ACCEPTED')))return fail([{msg:full}]);
+  const s={id:'act_'+Math.random().toString(36).slice(2,12).toUpperCase(),actionId:a.id,owner,from:isMember()?S.name:null,sent:new Date().toISOString(),state:'SUBMITTED'};
+  if(choice){s.choice=choice.label;s.optId=choice.id}
+  if(a.kind==='request'&&(f.note||'').trim())s.note=f.note.trim();
+  if(a.kind==='shoutout'){s.message=f.message.trim();s.review=true}
+  if(a.extraOn&&(f.extra||'').trim())s.extra=f.extra.trim();
+  if(a.kind!=='vote')s.fulfilBy=a.deadlineMode==='set'?new Date(Date.now()+a.minutes*60000).toISOString():a.deadlineMode==='closes'?a.closesAt:null;
+  if(a.kind==='vote')a.tally[choice.id]=(a.tally[choice.id]||0)+1;
+  DB.SUBS.push(s);if(owner==='guest')S.guestTook=true;
+  go({n:'status',id:s.id},{replace:true});
+};
+const maskId=v=>v.includes('@')?v[0]+'••••'+v.slice(v.indexOf('@')):v.replace(/\s/g,'').slice(0,3)+' •• ••• '+v.slice(-4);
+FORMS.otp=()=>{
+  const v=(S.f.ident||'').trim();
+  if(!v||!(v.includes('@')||/^\+\d[\d\s]{6,}$/.test(v))){const m='Enter an email address, or a phone number that starts with + and the country code.';return fail([{label:'Email address or phone number',msg:m}],{ident:m},'f_ident')}
+  S.signin={ident:v,name:(S.f.sname||'').trim()};S.ident=maskId(v);go({n:'signincode'},{replace:true});
+};
+const finishSignin=(name)=>{
+  S.role='member';S.me=null;if(name)S.name=name;
+  const ret=S.ret||{n:'discover'};S.stack=S.retStack.slice();S.ret=null;
+  go(ret,{replace:true,flash:{text:'You are signed in.'}});
+};
+FORMS.otpcode=()=>{if(!(S.f.otp||'').trim()){const m='Enter the code we sent.';return fail([{label:'Code',msg:m}],{otp:m},'f_otp')}finishSignin(S.signin.name)};
+FORMS.pw=()=>{
+  const pr=[],E={};
+  if(!(S.f.pemail||'').trim()){E.pemail='Enter your email address.';pr.push({label:'Email address',msg:E.pemail})}
+  if(!(S.f.ppass||'').trim()){E.ppass='Enter your password.';pr.push({label:'Password',msg:E.ppass})}
+  if(pr.length)return fail(pr,E);
+  S.ident=maskId(S.f.pemail.trim());finishSignin('');
+};
+FORMS.cpedit=()=>{
+  const pr=[],E={},bad=(n,l,m)=>{E[n]=m;pr.push({label:l,msg:m})},f=S.f,t=k=>(f[k]||'').trim();
+  if(!t('name'))bad('name','Creator name','Enter a creator name.');
+  if(!KINDS.some(k=>k[0]===f.kind))bad('kind','Kind of creator','Choose one.');
+  const links=[];
+  [1,2,3].forEach(n=>{const a=t('l'+n+'a'),u=t('l'+n+'u');if(!a&&!u)return;
+    if(!a)bad('l'+n+'a','Link '+n+' name','Give link '+n+' a name.');
+    else if(!/^https?:\/\/\S+$/i.test(u))bad('l'+n+'u','Link '+n+' address','Enter a web address that starts with http:// or https://.');
+    else links.push([a,u])});
+  if(pr.length)return fail(pr,E,'f_'+Object.keys(E)[0]);
+  const c=S.me;c.name=t('name');c.cat=f.kind;c.city=t('city');c.country=t('country');c.bio=t('bio');c.links=links;
+  if(S.stack.length&&S.stack[S.stack.length-1].n==='cprofile')S.stack.pop();
+  go({n:'cprofile'},{replace:true,flash:{text:'Your public profile is saved.'}});
+};
+FORMS.name=()=>{const v=(S.f.name||'').trim();if(!v){const m='Enter your name.';return fail([{label:'Your name',msg:m}],{name:m},'f_name')}S.name=v;S.ui={};S.flash={text:'Your name is saved.'};render()};
+FORMS.become=()=>{
+  const pr=[],E={},bad=(n,l,m)=>{E[n]=m;pr.push({label:l,msg:m})};
+  const handle=(S.f.handle||'').trim().replace(/^@/,'').toLowerCase(),name=(S.f.name||'').trim(),kind=S.f.kind||'',country=(S.f.country||'').trim().toUpperCase();
+  if(!/^[a-z0-9_]{3,30}$/.test(handle))bad('handle','Handle','Use 3 to 30 lower-case letters, numbers or _.');
+  else if(CR(handle))bad('handle','Handle','That handle is taken. Choose another one.');
+  if(!name)bad('name','Creator name','Enter a creator name.');
+  if(!kind)bad('kind','Kind of creator','Choose one.');
+  if(!/^[A-Z]{2}$/.test(country))bad('country','Country','Enter a 2-letter country code, like ZA.');
+  if(pr.length)return fail(pr,E);
+  const c={handle,name,cat:kind,city:'',country,langs:[],bio:'',links:[]};DB.CREATORS.push(c);S.me=c;S.role='creator';S.mode='creator';
+  go({n:'chome'},{root:1,flash:{text:'You are a creator now. Create your first Creator Action, publish it, then share your page or QR code.'}});
+};
+FORMS.cform=()=>{
+  const r=S.route,a0=r.id?ACT(r.id):null,kind=a0?a0.kind:r.kind,f=S.f,pr=[],E={},paid=a0&&a0.paid;
+  const bad=(n,l,m)=>{E[n]=m;pr.push({label:l,msg:m})};
+  const title=(f.title||'').trim();if(!title)bad('title','Title','Add a title.');
+  const slug=a0?a0.slug:(f.slug||'').trim();
+  if(!a0){if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))bad('slug','Link name','Use lower-case letters, numbers and hyphens, like song-requests.');else if(DB.ACTS.some(x=>x.handle===myHandle()&&x.slug===slug))bad('slug','Link name','You already use that link name. Choose another one.')}
+  const when=(n,l)=>{const v=(f[n]||'').trim();if(!v)return null;const t=parseT(v);if(isNaN(t)){bad(n,l,'Use the format 2026-10-31 20:00.');return null}return new Date(t).toISOString()};
+  const opens=when('opens','Opens at'),closes=when('closes','Closes at');
+  if(opens&&closes&&Date.parse(closes)<=Date.parse(opens))bad('closes','Closes at','The closing time must be after the opening time.');
+  const num=(k,l,max,req)=>{const v=String(f[k]==null?'':f[k]).trim();if(!v){if(req)bad(k,l,'Enter a number.');return null}const n=Number(v);if(!Number.isInteger(n)||n<1||(max&&n>max)){bad(k,l,'Enter a whole number from 1'+(max?' to '+max:'')+'.');return null}return n};
+  let cfg={};
+  if(!paid){
+    cfg.maxLen=kind==='shoutout'?num('maxLen','Longest message, in characters',2000,1):2000;
+    if((kind==='request'||kind==='shoutout')&&f.dl==='set')cfg.minutes=num('mins','Minutes to fulfil',null,1);
+    if((kind==='request'||kind==='shoutout')&&f.dl==='closes'&&!closes)bad('closes','Closes at','Set a closing time to use this deadline.');
+    if(kind==='vote')cfg.votesPer=num('votes','Votes per person',null,1);
+    cfg.maxTotal=num('maxTotal','Most in total',null,0);
+    if((kind==='request'||kind==='shoutout')&&f.extra){if(!(f.extraQ||'').trim())bad('extraQ','The extra question','Type the question.');cfg.extraMax=num('extraMax','Longest answer, in characters',500,1)}
+    if(kind==='request'&&f.src==='playlist'&&!f.playlist)bad('playlist','Playlist','Choose a playlist.');
+  }
+  if(pr.length)return fail(pr,E);
+  const apply=a=>{
+    a.title=title;a.desc=(f.desc||'').trim();a.opensAt=opens;a.closesAt=closes;
+    if(paid)return;
+    a.optSource=kind==='request'?f.src:'own';a.playlistId=kind==='request'&&f.src==='playlist'?f.playlist:'';
+    a.maxLen=cfg.maxLen||2000;a.deadlineMode=(kind==='request'||kind==='shoutout')?f.dl:'none';a.minutes=cfg.minutes||a.minutes||60;
+    a.requireAccept=(kind==='request'||kind==='shoutout')&&!!f.accept;a.votesPer=cfg.votesPer||1;a.guests=!!f.guests;a.maxTotal=cfg.maxTotal||null;
+    a.allowRepeat=kind==='request'&&!!f.repeat;a.extraOn=(kind==='request'||kind==='shoutout')&&!!f.extra;a.extraQ=a.extraOn?(f.extraQ||'').trim():'';a.extraMax=cfg.extraMax||500;
+  };
+  if(a0){apply(a0);if(a0.state!=='DRAFT')a0.version++;go({n:'cdetail',id:a0.id},{replace:true,flash:{text:'Saved.'+(a0.state!=='DRAFT'?' The new version applies to new participants only.':'')}})}
+  else{
+    const a={id:nid('a'),handle:myHandle(),kind,slug,title:'',desc:'',state:'DRAFT',opensAt:null,closesAt:null,paid:false,optSource:'own',playlistId:'',options:[],maxLen:2000,deadlineMode:'none',minutes:60,requireAccept:false,votesPer:1,guests:true,maxTotal:null,allowRepeat:false,extraOn:false,extraQ:'',extraMax:500,version:1,tally:{}};
+    apply(a);DB.ACTS.push(a);go({n:'cdetail',id:a.id},{replace:true,flash:{text:'Saved as a draft. Add your choices if it needs them, then publish it.'}});
+  }
+};
+FORMS.addopt=()=>{
+  const v=(S.f.newopt||'').trim(),a=ACT(S.route.id);
+  if(!v){S.ui.err={newopt:'Type a choice to add.'};S.focusId='f_newopt';render();return}
+  a.options.push({id:nid('o'),label:v,avail:true});delete S.f.newopt;S.focusId='f_newopt';render();
+};
+FORMS.rename=()=>{
+  const v=(S.f.m_opt||'').trim();if(!v){S.ui.err={m_opt:'Type a name for the option.'};renderModal();return}
+  const x=ACT(S.modal.aid).options.find(o=>o.id===S.modal.oid);x.label=v;S.modal=null;S.ui={};render();
+};
+FORMS.report=()=>{
+  if(!S.f.m_why){S.ui.err={m_why:'Choose a reason.'};renderModal();return}
+  const rl=roleOf(S.modal.handle);S.modal=null;S.flash={text:'Thanks. We will review this '+rl+'.'};render();
+};
+FORMS.reject=()=>{const s=SUB(S.modal.id);s.state='REJECTED';s.reason=(S.f.m_reason||'').trim();S.flash={text:'Rejected the request from '+(s.from||'a guest')+'.'};S.modal=null;render()};
+FORMS.newpl=()=>{
+  const v=(S.f.plnew||'').trim();if(!v){return fail([{label:'Name',msg:'Give the playlist a name.'}],{plnew:'Give the playlist a name.'},'f_plnew')}
+  const p={id:nid('pl'),handle:myHandle(),name:v,archived:false,items:[]};DB.PL.push(p);go({n:'cplaylist',id:p.id},{flash:{text:'The playlist is ready. Add your first item below.'}});
+};
+FORMS.plsave=()=>{const v=(S.f.plname||'').trim();if(!v){S.ui.err={plname:'Give the playlist a name.'};render();return}PLS(S.route.id).name=v;S.ui={};S.flash={text:'Saved.'};render()};
+FORMS.additem=()=>{
+  const t=(S.f.ititle||'').trim();if(!t){S.ui.err={ititle:'Type a title to add.'};S.focusId='f_ititle';render();return}
+  PLS(S.route.id).items.push({id:nid('i'),title:t,artist:(S.f.iartist||'').trim(),avail:true});delete S.f.ititle;delete S.f.iartist;S.focusId='f_ititle';render();
+};
+
+/* ---------- shell ---------- */
+const IC={
+  discover:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  activity:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  following:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  profile:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.200 1.900 7 5.500"/>',
+  chome:'<path d="M4 11l8-6.500 8 6.500V20H4z"/>',
+  cactions:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/>',
+  cmore:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>'
+};
+const TABKEY={discover:'discover',learn:'discover',search:'discover',creator:'discover',action:'discover',signin:'discover',signincode:'discover',status:'activity',activity:'activity',following:'following',profile:'profile',becomecreator:'profile',settlement:'profile',support:'profile',legal:'profile',chome:'chome',cactions:'cactions',cnew:'cactions',cform:'cactions',cdetail:'cactions',cqueue:'cqueue',cmore:'cmore',cplaylists:'cmore',cplaylist:'cmore',cprofile:'cprofile',cpedit:'cprofile',cledger:'chome',inbox:'profile'};
+function tabsList(){
+  if(inCM()&&focusOn())return[];
+  if(inCM()){const ha=myActs().length>0,hs=mySubs().length>0,t=[['chome','Home','chome']];
+    if(ha)t.push(['cactions','Actions','cactions']);if(hs)t.push(['cqueue','Activity','activity']);if(ha)t.push(['cmore','More','cmore']);
+    t.push(['cprofile','Profile','profile']);return t}
+  if(!isMember())return S.guestTook?[['discover','Discover','discover'],['activity','Activity','activity']]:[];
+  const t=[['discover','Discover','discover']];
+  if(ownSubs().length>0||S.guestTook)t.push(['activity','Activity','activity']);
+  if(S.follows.size>=2)t.push(['following','Following','following']);
+  t.push(['profile','Profile','profile']);return t;
+}
+const BT={discover:'Discover',learn:'How it works',settlement:'Settlement settings',support:'Support',legal:'Legal',search:'Search',activity:'Activity',cqueue:'Activity',following:'Following',signin:'Sign in',signincode:'Sign in',profile:'Profile',becomecreator:'Become a creator',chome:'Home',cactions:'Creator Actions',cnew:'New Creator Action',cform:'Creator Action',cmore:'More',cpedit:'Edit public profile',cledger:'Earnings',inbox:'Inbox',cplaylists:'Playlists',cprofile:'Profile'};
+function barTitle(r){
+  if(r.n==='creator')return '@'+r.handle;
+  if(r.n==='action'){const c=CR(r.handle);return c?c.name:'FAKA iAction'}
+  if(r.n==='status'){const s=SUB(r.id);return s?ACT(s.actionId).title:'Status'}
+  if(r.n==='cdetail'){const a=ACT(r.id);return a?a.title:'Creator Action'}
+  if(r.n==='legal')return LEGAL[r.id]||'Legal';
+  if(r.n==='cplaylist'){const p=PLS(r.id);return p?p.name:'Playlist'}
+  return BT[r.n]||'FAKA iAction';
+}
+function renderBar(){
+  const r=S.route;let fol='';
+  if(r.n==='creator'){const c=CR(r.handle);if(c){const on=isMember()&&S.follows.has(c.handle);fol='<button class="fol'+(on?' on':'')+'" data-act="'+(isMember()?(on?'unfollow':'follow'):'signin')+'" data-arg="'+c.handle+'" aria-label="'+(on?'Unfollow ':isMember()?'Follow ':'Sign in to follow ')+esc(c.name)+'"><span>'+(on?'Following':'Follow')+'</span></button>'}}
+  const cm=inCM()&&r.n==='chome'?'<button class="modepill" data-act="askfan" aria-label="Creator mode. Switch to fan mode">Creator mode</button>':'';
+  const info=isMember()&&r.n==='discover'&&!browseMode()?'<button class="iconbtn qrbtn" '+goA({n:'learn'})+' aria-label="Learn more about FAKA iAction">'+sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',24)+'</button>':'';
+  const bell=(r.n==='profile'||r.n==='cprofile')?'<button class="iconbtn qrbtn" '+goA({n:'inbox'})+' aria-label="Inbox">'+sv(P_BELL,24)+'</button>':'';
+  const sIcon=['activity','cqueue','cmore'].includes(r.n)?'<button class="iconbtn qrbtn" data-act="tsearch" aria-label="Search" aria-expanded="'+sOpen()+'">'+sv(P_SEARCH,24)+'</button>':'';
+  const onD=r.n==='discover'||r.n==='search';
+  const join=!isMember()&&onD?'<button class="join" data-act="signin">Join</button>':'';
+  const qr=isMember()&&(r.n==='search'||(r.n==='discover'&&browseMode()))?'<button class="iconbtn qrbtn" data-act="scan" aria-label="Scan QR code">'+sv(P_QR,24)+'</button>':'';
+  $('#bar').innerHTML='<div class="bar-in g">'+(S.stack.length?'<button class="iconbtn" data-act="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>':'')+'<div class="bar-t">'+esc(barTitle(r))+'</div>'+dsearch()+fol+join+qr+info+cm+bell+sIcon+'</div>';
+}
+function renderProto(){
+  $('#proto').innerHTML='<b>Prototype</b><span class="seg" role="group" aria-label="View as">'+[['guest','Guest'],['new','New member'],['member','Member'],['newcreator','New creator'],['creator','Creator']].map(x=>'<button data-act="role" data-arg="'+x[0]+'" aria-pressed="'+(x[0]==='new'?S.role==='member'&&S.newAcct:x[0]==='member'?S.role==='member'&&!S.newAcct:x[0]==='newcreator'?S.role==='creator'&&!!S.me&&S.me.handle===NEWC:x[0]==='creator'?S.role==='creator'&&!(S.me&&S.me.handle===NEWC):S.role===x[0])+'">'+x[1]+'</button>').join('')+'</span><span class="sp"></span><button class="mini" data-act="theme">Theme: '+THEME+'</button><button class="mini" data-act="reset">Reset</button>';
+}
+function render(){
+  const r=S.route;let html;
+  try{html=(SC[r.n]||SC.notfound)(r)}catch(e){console.error(e);html=errorNotice('Something went wrong showing this page.',true)}
+  $('#main').innerHTML=html;renderBar();renderTabs();renderSide();renderRail();renderProto();renderModal();
+  if(S.focusId){const el=document.getElementById(S.focusId);if(el){el.focus();if(el.type==='text'&&el.value){try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}S.focusId=null}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.classList&&t.classList.contains('scrim')){A.closeModal();return}
+  const g=t.closest('[data-go]');
+  if(g){e.preventDefault();go(JSON.parse(g.dataset.go),{root:!!g.dataset.root});$('#main').focus({preventScroll:true});return}
+  const b=t.closest('[data-act]');
+  if(b&&A[b.dataset.act]){e.preventDefault();A[b.dataset.act](b.dataset.arg,b)}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
+  const fn=FORMS[f.dataset.form];if(fn)fn();
+});
+document.addEventListener('input',e=>{
+  const t=e.target;if(!t.name)return;
+  S.f[t.name]=t.type==='checkbox'?t.checked:t.value;
+  if(t.name==='sq'){S.ui.sn=0;S.ui.ac=0;S.ui.qn=0;S.focusId='f_sq';render();return}
+  if((S.route.n==='search'||S.route.n==='discover')&&t.name==='q'){S.disc[t.name]=t.value;S.ui.sn=0;const rs=document.getElementById('results');if(rs)rs.innerHTML=resultsHtml()}
+  const c=document.querySelector('[data-count="'+t.name+'"]');if(c)c.textContent=t.value.length+' of '+c.dataset.max+' characters';
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t.name)return;
+  S.f[t.name]=t.type==='checkbox'?t.checked:t.value;
+  if(t.hasAttribute('data-rr')){S.focusId=t.id;render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)A.closeModal()});
+
+/* ===== DESKTOP SHELL ===== */
+function deskTabs(){
+  if(inCM()){const ha=myActs().length>0,hs=mySubs().length>0,t=[['chome','Home','chome']];
+    if(ha)t.push(['cactions','Creator Actions','cactions']);if(hs)t.push(['cqueue','Activity','activity']);if(ha)t.push(['cmore','More','cmore']);
+    t.push(['cprofile','Profile','profile']);return t}
+  const t=[['discover','Discover','discover']];
+  if(!isMember()){if(S.guestTook)t.push(['activity','Activity','activity']);return t}
+  if(ownSubs().length>0||S.guestTook)t.push(['activity','Activity','activity']);
+  if(S.follows.size>=2)t.push(['following','Following','following']);
+  t.push(['profile','Profile','profile']);return t;
+}
+function renderTabs(){
+  const t=deskTabs(),el=$('#tabs'),cur=inCM()&&S.route.n==='inbox'?'cprofile':TABKEY[S.route.n];
+  const lab=isCreator()?'<div class="navlab">'+(inCM()?'Creator mode':'Fan mode')+'</div>':'';
+  const wn=inCM()?waitingN():0;
+  el.hidden=false;
+  el.innerHTML='<div class="nav">'+lab+t.map(x=>'<button class="tab" '+goA({n:x[0]},1)+(cur===x[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[x[2]]+'</svg><span>'+esc(x[1])+'</span>'+(x[0]==='cqueue'&&wn?'<span class="badge" aria-label="'+wn+' waiting">'+wn+'</span>':'')+'</button>').join('')+'</div>';
+}
+const myName=()=>{const c=isCreator()&&CR(myHandle());return c?c.name:(S.name||'Member')};
+function renderSide(){
+  const el=$('#sidefoot');let h='';
+  if(!isMember()){
+    h='<button class="btn fill block" data-act="signin"><span>Join or sign in</span></button><button class="btn text block" '+goA({n:'learn'})+'><span>How it works</span></button>';
+  }else{
+    h='<div class="acct"><span class="av">'+esc(ini(myName()))+'</span><span class="cm"><b>'+esc(myName())+'</b><span class="s">'+(isCreator()?(inCM()?'Creator':'Creator, fan mode'):'Fan')+'</span></span></div>';
+    if(isCreator())h+=inCM()?'<button class="btn block" data-act="askfan"><span>Switch to fan mode</span></button>':'<button class="btn block" data-act="mode" data-arg="creator"><span>Switch to creator mode</span></button>';
+    h+='<button class="btn text block" data-act="signout"><span>Sign out</span></button>';
+  }
+  el.innerHTML=h;
+}
+const NORAIL=['cform','cnew','cpedit','signin','signincode','cplaylist','becomecreator','settlement'];
+const rrow=(r,t,sub,right)=>'<button class="crow" '+goA(r)+'><span class="cm"><b>'+esc(t)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span>'+(right||'')+'</button>';
+const crowR=c=>'<button class="crow" '+goA({n:'creator',handle:c.handle})+'><span class="av">'+esc(ini(c.name))+'</span><span class="cm"><b>'+esc(c.name)+'</b><span>@'+esc(c.handle)+' · '+esc(c.cat)+'</span></span></button>';
+function renderRail(){
+  const el=$('#rail'),body=$('#body');
+  const none=NORAIL.includes(S.route.n);body.classList.toggle('norail',none);
+  if(none){el.innerHTML='';return}
+  let h='';
+  if(!isMember()){
+    h+='<div class="rcard hero"><h3>FAKA iAction</h3><p class="hl">Keep your history on any device</p><p>Create a free account to see this anywhere.</p><button class="btn fill block" data-act="signin">Join or sign in</button><button class="btn text block" '+goA({n:'learn'})+'>How it works</button></div>';
+    const cs=DB.CREATORS.filter(c=>c.handle!==NEWC).slice(0,4);
+    h+='<div class="rcard"><h3>Creators</h3>'+cs.map(crowR).join('')+'<button class="more" '+goA({n:'search',fresh:1})+'>Search all creators</button></div>';
+  }else if(inCM()){
+    const w=waitingItems(),n=waitingN();
+    h+='<div class="rcard"><h3>Waiting for you</h3><div class="big"><b>'+n+'</b><span>'+(n===1?'item':'items')+' to answer</span></div>'
+      +w.slice(0,3).map(s=>rrow({n:'cqueue'},subTitle(s),fmtT(s.sent))).join('')
+      +'<button class="more" '+goA({n:'cqueue'},1)+'>Open Activity</button></div>';
+    const h0=myHandle();
+    h+='<div class="rcard"><h3>Your page</h3><p class="mono" style="padding-bottom:4px">'+esc(pubUrl(h0))+'</p><button class="btn block" data-act="copy" data-arg="'+esc(pubUrl(h0))+'">Copy link</button><button class="btn fill block" '+goA({n:'cnew'})+'>New Creator Action</button></div>';
+  }else{
+    const f=[...S.follows].map(CR).filter(Boolean).slice(0,5);
+    h+='<div class="rcard"><h3>Following</h3>'+(f.length?f.map(crowR).join('')+(S.follows.size>5?'<button class="more" '+goA({n:'following'},1)+'>See all</button>':''):'<p>You are not following anyone yet. Open a creator and choose Follow.</p>')+'</div>';
+    const subs=ownSubs().sort((a,b)=>Date.parse(b.sent)-Date.parse(a.sent)).slice(0,3);
+    h+='<div class="rcard"><h3>Latest activity</h3>'+(subs.length?subs.map(s=>{const a=ACT(s.actionId),c=a&&CR(a.handle),lb=(FL(roleOf(a.handle))[s.state]||[s.state])[0];return rrow({n:'status',id:s.id},subTitle(s),c?c.name:'',chip(FCHIP[s.state]||'',lb))}).join('')+'<button class="more" '+goA({n:'activity'},1)+'>See all activity</button>':'<p>Nothing yet. Requests, votes and shout-outs you send show up here.</p>')+'</div>';
+  }
+  el.innerHTML=h;
+}
+const dsearch=()=>{
+  const r=S.route;if(inCM()||r.n==='search'||(r.n==='discover'&&browseMode())||r.n==='signin'||r.n==='signincode')return'';
+  return '<form class="dsearch" data-form="dsearch" role="search" novalidate><span aria-hidden="true">'+sv(P_SEARCH,20)+'</span><input id="dq" name="dq" placeholder="Search creators" aria-label="Search creators" autocomplete="off"><kbd aria-hidden="true">/</kbd></form>';
+};
+FORMS.dsearch=()=>{const v=((document.getElementById('dq')||{}).value||'').trim();if(!v)return;S.disc=newDisc();S.disc.q=v;go({n:'search'})};
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&!S.modal){const q=document.getElementById('dq')||document.getElementById('f_q');if(q){e.preventDefault();q.focus()}}
+});
+
+render();
+</script>
+
+<a class="demo-chip" href="https://reggiete.github.io/demos/" title="This is a demo: design prototype with sample data">DEMO</a>
+<script id="demo-offset">/* Keep a prototype's fixed top bar below the demo strip while the strip is in view. */
+(function(){var s=document.querySelector(".demo-strip");if(!s)return;function fix(){var b=Math.max(0,s.getBoundingClientRect().bottom);document.querySelectorAll(".proto").forEach(function(el){if(getComputedStyle(el).position==="fixed")el.style.top=b+"px";else el.style.top="";});}addEventListener("scroll",fix,{passive:true});addEventListener("resize",fix);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();})();</script>
+</body></html>
