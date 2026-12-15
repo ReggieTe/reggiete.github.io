@@ -14,21 +14,22 @@ const CORE = [
 ];
 
 /* -- the fourteen verticals -- */
+const PLAY='https://play.google.com/store/apps/details?id=easyapplymove.app.za';
 const VERTICALS = [
-  {n:'Easy Move',      d:'Relocation and removals',            u:['pay','wallet','geo','live','apps','admin']},
-  {n:'Easy Clean',     d:'Home and office cleaning',           u:['pay','wallet','geo','live','apps','admin']},
-  {n:'Easy Rent',      d:'Vehicle and asset rental',           u:['pay','wallet','kyc','geo','media','apps','admin']},
-  {n:'Easy Handy',     d:'Handyman jobs and bids',             u:['pay','wallet','live','geo','apps','admin']},
-  {n:'Easy Menu',      d:'Restaurant menus, ordering and QR',  u:['pay','wallet','live','media','apps','admin']},
-  {n:'Easy Book',      d:'Appointment booking',                u:['pay','wallet','live','apps','admin']},
-  {n:'Easy Job',       d:'Recruitment and vacancies',          u:['kyc','media','live','apps','admin']},
-  {n:'Easy Loan',      d:'Loan applications',                  u:['kyc','pay','media','apps','admin']},
-  {n:'Easy Cover',     d:'Insurance cover',                    u:['kyc','pay','wallet','media','apps','admin']},
-  {n:'Easy Debt Free', d:'Debt counselling',                   u:['kyc','media','live','apps','admin']},
-  {n:'Easy Ad',        d:'Classifieds and ad board',           u:['pay','media','geo','apps','admin']},
-  {n:'Easy Deal',      d:'Deals and promotions',               u:['pay','wallet','geo','apps','admin']},
-  {n:'Easy Inspect',   d:'Vehicle and property inspections',   u:['media','geo','kyc','apps','admin']},
-  {n:'Easy Profile',   d:'Shared identity and wallet',         u:['wallet','kyc','pay','admin','apps']},
+  {n:'Easy Move',      d:'Relocation and removals',            u:['pay','wallet','geo','live','apps','admin'], w:'move',      a:'.move'},
+  {n:'Easy Clean',     d:'Home and office cleaning',           u:['pay','wallet','geo','live','apps','admin'], w:'clean',     a:'.clean'},
+  {n:'Easy Rent',      d:'Vehicle and asset rental',           u:['pay','wallet','kyc','geo','media','apps','admin'], w:'rent', a:'.rental'},
+  {n:'Easy Handy',     d:'Handyman jobs and bids',             u:['pay','wallet','live','geo','apps','admin'], w:'handy',     a:'.handy'},
+  {n:'Easy Menu',      d:'Restaurant menus, ordering and QR',  u:['pay','wallet','live','media','apps','admin'], w:'cmenu',   a:'.menu'},
+  {n:'Easy Book',      d:'Appointment booking',                u:['pay','wallet','live','apps','admin'],       w:'book',      a:'.book'},
+  {n:'Easy Job',       d:'Recruitment and vacancies',          u:['kyc','media','live','apps','admin'],        w:'vacancy',   a:'.vacancy'},
+  {n:'Easy Loan',      d:'Loan applications',                  u:['kyc','pay','media','apps','admin'],         w:'loan',      a:''},
+  {n:'Easy Cover',     d:'Insurance cover',                    u:['kyc','pay','wallet','media','apps','admin'], w:'insurance', a:'.cover'},
+  {n:'Easy Debt Free', d:'Debt counselling',                   u:['kyc','media','live','apps','admin'],        w:'debt',      a:''},
+  {n:'Easy Ad',        d:'Classifieds and ad board',           u:['pay','media','geo','apps','admin'],         w:'ad',        a:'.ad'},
+  {n:'Easy Deal',      d:'Deals and promotions',               u:['pay','wallet','geo','apps','admin'],        w:'deal',      a:''},
+  {n:'Easy Inspect',   d:'Vehicle and property inspections',   u:['media','geo','kyc','apps','admin'],         w:'inspect',   a:'.inspect'},
+  {n:'Easy Profile',   d:'Shared identity and wallet',         u:['wallet','kyc','pay','admin','apps'],        w:'profile',   a:''},
 ];
 
 /* -- certifications, with verification links -- */
@@ -85,6 +86,10 @@ function selectVertical(i){
     `<span class="chip ${v.u.includes(c.id)?'lit':''}">${c.n}</span>`).join('');
   document.querySelectorAll('.core').forEach(el=>
     el.classList.toggle('lit', v.u.includes(el.dataset.c)));
+  const site=`https://${v.w}.easyapply.co.za`;
+  document.getElementById('pStores').innerHTML =
+    `<a class="store" href="${site}" target="_blank" rel="noopener">${v.w}.easyapply.co.za ↗</a>`+
+    `<a class="store" href="${PLAY+v.a}" target="_blank" rel="noopener">${v.a?'Google Play ↗':'In the Easy Mega app ↗'}</a>`;
 }
 vWrap.addEventListener('click', e=>{
   const b = e.target.closest('[data-v]'); if(b) selectVertical(+b.dataset.v);

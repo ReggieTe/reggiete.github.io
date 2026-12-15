@@ -57,7 +57,6 @@
   "sameAs": [
     "https://github.com/ReggieTe",
     "https://www.linkedin.com/in/registembachako",
-    "https://rtembachako.com",
     "https://easyapply.co.za"
   ]
 }
@@ -74,10 +73,9 @@
   <div class="bar-in">
     <a class="sig" href="#top"><span class="mk">RT</span> Regis Tembachako</a>
     <nav class="bar-nav" id="topnav" aria-label="Sections">
-      <a href="#dxp">DXP</a>
       <a href="#experience">Experience</a>
-      <a href="#platform">Platform</a>
-      <a href="#ai-systems">AI in production</a>
+      <a href="#projects">Projects</a>
+      <a href="#open-source">Open source</a>
       <a href="#handbooks">Handbooks</a>
       <a href="#certifications">Certifications</a>
     </nav>
@@ -129,7 +127,6 @@
           <a class="btn" href="tel:+27610549027">+27 61 054 9027</a>
           <a class="btn" href="https://www.linkedin.com/in/registembachako" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/ReggieTe" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://rtembachako.com" target="_blank" rel="noopener">rtembachako.com</a>
         </div>
       </div>
 
@@ -167,6 +164,7 @@
         <li><a href="#platform">Platform</a></li>
         <li><a href="#ai-systems">AI in production</a></li>
         <li><a href="#ai">How I work with AI</a></li>
+        <li><a href="#open-source">Open source</a></li>
         <li><a href="#handbooks">Handbooks</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#stack">Skills</a></li>
@@ -311,9 +309,10 @@
               <h3>EasyApply</h3><span class="status">Live</span>
               <span class="pwhen">Apr 2024 – present</span>
             </div>
-            <p class="psub">Multi-tenant commerce and services platform: 15 storefronts, a REST API and 14
-              Flutter apps. Sole architect. ·
+            <p class="psub">Multi-service super-app platform for Africa: 15 web storefronts, a REST API and
+              14 Android apps from one Flutter codebase. Sole architect. ·
               <a href="https://easyapply.co.za" target="_blank" rel="noopener">easyapply.co.za</a> ·
+              <a href="https://play.google.com/store/apps/details?id=easyapplymove.app.za" target="_blank" rel="noopener">Google Play</a> ·
               <a href="https://github.com/ReggieTe/easyapply-release" target="_blank" rel="noopener">GitHub</a></p>
             <p class="sysstack" style="font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:6px">PHP 8 / Symfony 7 · MariaDB · Redis · Twig · JavaScript · multiple payment gateways · PDF invoicing</p>
             <ul>
@@ -326,6 +325,19 @@
               <li><b>Multi-tenant at application and infrastructure level.</b> Many merchant tenants and
                 15 storefront hosts on a shared, isolated hosting tier, with queue workers and realtime
                 updates behind them.</li>
+              <li><b>One deployment, many brands.</b> The request's host picks the brand, templates and
+                service logic, and country storefronts add a second dimension (country × vertical).
+                Launching a new country is DNS and a config flag, not a code change.</li>
+              <li><b>One payment architecture.</b> One dispatcher in front of Wallet, Cash, TradeSafe
+                escrow, PayFast, PayPal, Paystack and Stripe. Gateway credentials are encrypted in the
+                database, and every webhook checks its signature and the amount, and is idempotent.</li>
+              <li><b>A mobile API that trusts no client secrets.</b> Each install gets its own token,
+                gated by Play Integrity / HMS Safety Detect, and server-to-server calls use HMAC-SHA256
+                service accounts.</li>
+              <li><b>Deploys that fail loud.</b> GitHub Actions builds an artifact and rsyncs it to the
+                VPS. Cache warmup and all-or-nothing migrations abort a bad deploy, then php-fpm reloads
+                and a smoke check fails the run on any 5xx. A CI gate blocks any table the admin can't
+                reach.</li>
             </ul>
           </article>
           <article class="proj">
@@ -333,9 +345,33 @@
               <h3>FAKA iAction</h3><span class="status pre">Pre-pilot</span>
               <span class="pwhen">Oct 2026 – present</span>
             </div>
-            <p class="psub">QR-to-action payments platform for creators. A contract-first Symfony platform
-              with Paystack checkout, a ledger and automatic refunds. ·
-              <a href="https://github.com/Faka-iAction" target="_blank" rel="noopener">GitHub</a></p>
+            <p class="psub"><b>Scan → interact → pay → outcome.</b> A platform for creators such as DJs,
+              musicians, radio presenters and podcasters: the audience scans a QR code or opens a link
+              and interacts, with no app or account needed. FAKA iRequest, for song requests, is the
+              first product. ·
+              <a href="https://github.com/Faka-iAction" target="_blank" rel="noopener">GitHub org</a> ·
+              <a href="https://github.com/Faka-iAction/architecture-public" target="_blank" rel="noopener">Architecture</a> ·
+              <a href="https://github.com/Faka-iAction/contracts-public" target="_blank" rel="noopener">Contracts</a> ·
+              <a href="https://github.com/Faka-iAction/docs-public/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a></p>
+            <p class="sysstack" style="font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:6px">Symfony (reference) · Spring Boot · ASP.NET Core · FastAPI · Flutter · OpenAPI v1 · event schemas · Paystack</p>
+            <div class="tagrow" style="margin-top:12px">
+              <span class="tag">Request</span><span class="tag">Vote</span><span class="tag">Bid</span>
+              <span class="tag">Shout-out</span><span class="tag">Tip</span>
+            </div>
+            <ul>
+              <li><b>Contract first.</b> The OpenAPI spec, event envelope, domain model and state machines
+                are written before the code. Every backend is tested against the same conformance
+                fixtures, and if code and contract disagree, the code is wrong.</li>
+              <li><b>One database, four backends.</b> Symfony is the reference implementation. Spring Boot,
+                ASP.NET Core and FastAPI follow the same contract after the pilot, and web and Flutter
+                stay at parity.</li>
+              <li><b>Non-custodial money.</b> The platform holds no money and has no wallet. A licensed
+                provider collects and pays out, the platform keeps the ledger, and undelivered paid actions
+                are refunded automatically. Money is integer minor units plus a currency code; there are
+                no floats, and payments are idempotent.</li>
+              <li><b>Honest status.</b> MVP1 is built and tested locally across milestones M0–M7.
+                Nothing is deployed yet, and the creator pilot (M8) is next.</li>
+            </ul>
           </article>
         </div>
       </section>
@@ -361,13 +397,8 @@
         <div class="pd" id="pDesc">Restaurant menus, ordering and table QR codes.</div>
         <div class="plabel">Shared services it uses</div>
         <div class="chips" id="pChips"></div>
-        <div class="plabel" style="margin-top:18px">Ships as</div>
-        <div class="stores">
-          <span class="store">Web storefront</span>
-          <span class="store">Google Play</span>
-          <span class="store">App Store</span>
-          <span class="store">Huawei AppGallery</span>
-        </div>
+        <div class="plabel" style="margin-top:18px">See it live</div>
+        <div class="stores" id="pStores"></div>
       </aside>
     </div>
 
@@ -522,24 +553,84 @@
         </div>
       </section>
 
+      <!-- open source -->
+      <section class="sec rise" id="open-source">
+        <div class="sec-h"><h2>Open source</h2><span class="note">Tools, modules and apps on GitHub</span></div>
+        <div class="projs">
+          <article class="proj">
+            <div class="proj-h">
+              <h3>Magento Install / Restore / Remove Kit</h3><span class="status">Active</span>
+              <span class="pwhen">Shell · 2026</span>
+            </div>
+            <p class="psub">One set of scripts to install, uninstall, back up, restore and reinstall Magento 2,
+              OpenMage or an existing Git repo on Ubuntu / Debian, with Apache or Nginx. ·
+              <a href="https://github.com/ReggieTe/magento-install-restore-remove-kit" target="_blank" rel="noopener">GitHub</a></p>
+            <ul>
+              <li><b>Safe by default.</b> Uninstall and restore back up first. Existing-repo installs never
+                wipe the database.</li>
+              <li><b>Production mode.</b> Adds Redis/Valkey and RabbitMQ, switches to production mode, sets
+                up cron and Let's Encrypt, then runs a read-only pre-production check that reports PASS,
+                WARN or FAIL and returns an exit code for CI.</li>
+              <li><b>Three ways in.</b> The command line (non-interactive <code>--defaults</code> on every
+                script), a terminal menu, or a token-protected browser UI.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="hbs" style="margin-top:12px">
+          <a class="hb" href="https://github.com/ReggieTe/magento-image-search" target="_blank" rel="noopener">
+            <span class="hn">Magento 2 image search</span>
+            <p>A Magento 2 module that searches products by image using the Google Cloud Vision Product
+              Search API, with a tunable confidence score.</p></a>
+          <a class="hb" href="https://github.com/ReggieTe/magento-2-log-cleaner" target="_blank" rel="noopener">
+            <span class="hn">Magento 2 log cleaner</span>
+            <p>A module that watches log file sizes against an admin-set limit and cleans the logs before
+              they fill the disk.</p></a>
+          <a class="hb" href="https://github.com/ReggieTe/magento-2-quiz-app" target="_blank" rel="noopener">
+            <span class="hn">Magento 2 quiz app</span>
+            <p>A Flutter quiz for practising Magento 2 certification questions, with timing, a score and a
+              pass or fail result.</p></a>
+          <a class="hb" href="https://github.com/ReggieTe/magento-2-certification" target="_blank" rel="noopener">
+            <span class="hn">Magento 2 certification Q&amp;A</span>
+            <p>Questions and answers collected while preparing for the Magento 2 certifications.</p></a>
+          <a class="hb" href="https://github.com/ReggieTe/ental" target="_blank" rel="noopener">
+            <span class="hn">Ental</span>
+            <p>A car rental web app built on Symfony 7 and PHP 8.1+, with MySQL.</p></a>
+          <a class="hb" href="https://github.com/ReggieTe/cmenu" target="_blank" rel="noopener">
+            <span class="hn">cmenu</span>
+            <p>A Flutter app for browsing restaurant menus across Cape Town, and the origin of
+              EasyApply's Easy Menu.</p></a>
+          <a class="hb" href="https://github.com/ReggieTe/easyapply-bugs-and-new-features" target="_blank" rel="noopener">
+            <span class="hn">EasyApply QA flows</span>
+            <p>Per-service QA test flows (guest, consumer and provider) with an evidence and defect log
+              template.</p></a>
+          <a class="hb" href="https://github.com/ReggieTe" target="_blank" rel="noopener">
+            <span class="hn">All repositories</span>
+            <p>Everything else on my GitHub profile.</p></a>
+        </div>
+      </section>
+
       <!-- handbooks -->
       <section class="sec rise" id="handbooks">
         <div class="sec-h"><h2>Handbooks</h2><span class="note">Adobe DXP, consultant-led</span></div>
-        <p>Consultant-led Adobe DXP handbooks covering migration, development, integrations, design,
-          hosting, training and operations, with practical guidance and delivery resources.</p>
+        <p>A practical methodology library for consultants, technical leads, architects and client IT
+          teams working with AEM, Adobe Commerce, AEP and the rest of Experience Cloud. Each handbook
+          follows the same pattern: a seven-phase lifecycle, approval gates with required evidence,
+          deliverables per phase, templates, checklists and diagrams. One rule holds throughout: <b>the
+          consultant exits only when the client has a named operational owner</b>.
+          <a href="https://github.com/ReggieTe/adobe-commerce" target="_blank" rel="noopener">Browse the library ↗</a></p>
         <div class="hbs">
           <a class="hb" href="https://github.com/ReggieTe/adobe-commerce/tree/main/migration" target="_blank" rel="noopener">
             <span class="hn">Migration</span>
-            <p>Moving to Adobe DXP from existing platforms, or from Adobe DXP to WooCommerce, PrestaShop,
-              Shopify or a custom platform.</p></a>
+            <p>Upscaling to Adobe DXP (gates G1–G7), or downscaling to WooCommerce, PrestaShop, Shopify
+              or a custom platform (D1–D7), with POPIA, SEO and decommissioning covered.</p></a>
           <a class="hb" href="https://github.com/ReggieTe/adobe-commerce/tree/main/development" target="_blank" rel="noopener">
             <span class="hn">Development</span>
             <p>The engineering lifecycle across AEM, Adobe Commerce, AEP and related Experience Cloud
-              products, from design to handover.</p></a>
+              products, from design to handover (gates E1–E7).</p></a>
           <a class="hb" href="https://github.com/ReggieTe/adobe-commerce/tree/main/support" target="_blank" rel="noopener">
             <span class="hn">Support and operations</span>
             <p>Service design and transition, live operations, continual improvement, platform lifecycle
-              and service handover.</p></a>
+              and service handover (gates S1–S7).</p></a>
           <a class="hb" href="https://github.com/ReggieTe/adobe-commerce/tree/main/integration" target="_blank" rel="noopener">
             <span class="hn">Integrations</span>
             <p>Native, vendor, middleware, custom API and file-based integrations between Adobe DXP and
@@ -614,7 +705,6 @@
       <a href="mailto:tembachakoregis@gmail.com">Email</a>
       <a href="https://github.com/ReggieTe" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/registembachako" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://rtembachako.com" target="_blank" rel="noopener">rtembachako.com</a>
       <a href="#top">Back to top</a>
     </span>
   </div>
