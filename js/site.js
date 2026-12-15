@@ -181,3 +181,21 @@ document.getElementById('printBtn').addEventListener('click', ()=>window.print()
   mq.addEventListener && mq.addEventListener('change',label);
   label();
 })();
+
+/* --- read more: items with a header, a summary and a description
+   (projects, jobs, AI systems) show the description on demand. Without
+   JS, or when printing, everything stays open. --- */
+document.querySelectorAll('.proj, .job, .sys').forEach((item,k)=>{
+  const list=item.querySelector(':scope > ul'); if(!list) return;
+  list.id=list.id||`more-${k}`;
+  const btn=document.createElement('button');
+  btn.type='button'; btn.className='more';
+  btn.setAttribute('aria-controls',list.id);
+  const set=open=>{
+    item.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open);
+    btn.innerHTML=`${open?'Read less':'Read more'}<span aria-hidden="true">${open?'−':'+'}</span>`;
+  };
+  btn.addEventListener('click',()=>set(!item.classList.contains('open')));
+  list.after(btn); set(false);
+});
