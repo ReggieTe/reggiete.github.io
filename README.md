@@ -12,4 +12,4 @@ Static HTML, CSS and JS: no build step. Content comes from the
 design prototypes and labelled as demos on every page:
 
 - Rankini: [ReggieTe/rankini.github.io](https://github.com/ReggieTe/rankini.github.io) → https://reggiete.github.io/rankini.github.io/
-- FAKA iAction: [ReggieTe/fakaiaction.github.io](https://github.com/ReggieTe/fakaiaction.github.io) → https://reggiete.github.io/fakaiaction.github.io/
+- FAKA iAction: [Faka-iAction/faka-iaction.github.io](https://github.com/Faka-iAction/faka-iaction.github.io) → https://faka-iaction.github.io/
