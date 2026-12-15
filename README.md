@@ -11,5 +11,5 @@ Static HTML, CSS and JS: no build step. Content comes from the
 `demos/` is the demo hub. The demos themselves are separate Pages repos, built from the original
 design prototypes and labelled as demos on every page:
 
-- Rankini: [ReggieTe/rankini.github.io](https://github.com/ReggieTe/rankini.github.io) → https://reggiete.github.io/rankini.github.io/
+- Rankini: [Rankiniapp/rankiniapp.github.io](https://github.com/Rankiniapp/rankiniapp.github.io) → https://rankiniapp.github.io/
 - FAKA iAction: [Faka-iAction/faka-iaction.github.io](https://github.com/Faka-iAction/faka-iaction.github.io) → https://faka-iaction.github.io/
